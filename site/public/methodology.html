@@ -204,7 +204,7 @@
     disclosed per model), and we never picked the best of a batch. What the model produced is what got scored, and every
     scenario, prompt and generation is published in the repo (<code>runs/full-merged/outputs.jsonl</code>).</p>
   <p>The four mechanical axes are computed per-sample and averaged; each is then min-max normalised across the 58 models
-    so the cleanest becomes 100 and the sloppiest 0 on that axis. This is what gives every axis real spread instead of a
+    so the sloppiest becomes 100 and the cleanest 0 on that axis, the same direction as the Slop Score. This is what gives every axis real spread instead of a
     cluster of near-identical numbers, you can see exactly where a model wins or loses.</p>
 
   <div class="doc-eyebrow">The human axis</div>
@@ -213,7 +213,7 @@
     hidden. You flag the one that feels more like AI slop (or mark both). Each vote is a pairwise comparison, and we turn
     the stream of comparisons into an <b>Elo rating with draws</b> (a standard Bradley-Terry update, K=32): the model you
     left alone gains, the one you flagged loses, and marking both a draw converges the two toward each other. The
-    least-flagged model floats to the top, and that ranking is fed back in as the 40% human axis in real time.</p>
+    most-flagged model rises to #1 on the crowd board, and that ranking is fed back in as the 40% human axis in real time.</p>
   <p>Votes are defended without getting in your way: a proof-of-human check, a minimum reading dwell so reflex-clicks
     don't count, a per-visitor daily cap, and a raw append-only log for auditing. The goal is a signal that reflects
     people reading carefully, not scripts.</p>
