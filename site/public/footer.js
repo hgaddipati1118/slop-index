@@ -34,6 +34,7 @@
         '<a href="/stats">Live votes</a>',
         '<a href="https://github.com/hgaddipati1118/slop-index" target="_blank" rel="noopener">Code</a>',
         '<a href="https://huggingface.co/datasets/hgaddipati/slop-index" target="_blank" rel="noopener">Data</a>',
+        '<a href="https://arxiv.org/abs/2609.33905" target="_blank" rel="noopener">Paper</a>',
       '</div>',
       '<div class="foot-col">',
         '<h4>Slashy</h4>',
