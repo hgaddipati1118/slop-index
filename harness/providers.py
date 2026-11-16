@@ -106,6 +106,20 @@ MODELS = {
     "deepseek-v4.1-flash-1017": "openrouter/deepseek/deepseek-v4.1-flash-1017",  # 2026-10-17
     "minimax-m3.1-flash":       "openrouter/minimax/minimax-m3.1-flash",  # 2026-10-18
     "mercury-3":                "openrouter/inception/mercury-3",  # 2026-10-16
+    # Roster refresh 2026-11-15 (third batch). Cap raised $550 -> $750. Anthropic/Gemini/OpenAI
+    # direct keys are not in the env, so everything goes through OpenRouter like the 10-22 batch.
+    "qwen4-max":                "openrouter/qwen/qwen4-max",  # 2026-11-16
+    "gemini-4-carbon":          "openrouter/google/gemini-4-carbon",
+    "gemini-4-hydrogen":        "openrouter/google/gemini-4-hydrogen",
+    "claude-fable-5.2":         "openrouter/anthropic/claude-fable-5.2",
+    "kimi-k3.1-pro":            "openrouter/moonshotai/kimi-k3.1-pro",
+    "gpt-6.1-terra":            "openrouter/openai/gpt-6.1-terra",
+    "hy4":                      "openrouter/tencent/hy4",
+    "inkling-2-small":          "openrouter/thinkingmachines/inkling-2-small",
+    "muse-ember":               "openrouter/meta/muse-ember",
+    "particle-1":               "openrouter/particle-ai/particle-1",
+    "nex-n2.6":                 "openrouter/nex-agi/nex-n2.6",
+    "motif-3":                  "openrouter/motif-technologies/motif-3",
 }
 
 # Per-alias extra kwargs for models on custom (non-standard) endpoints. The key
@@ -194,6 +208,19 @@ PRICES = {
     "deepseek-v4.1-flash-1017": (0.30, 1.20),
     "minimax-m3.1-flash":      (0.15, 0.60),
     "mercury-3":               (0.10, 0.35),
+    # 2026-11-15 additions, prices off openrouter.ai/api/v1/models:
+    "qwen4-max":               (1.50, 4.50),
+    "gemini-4-carbon":         (2.00, 10.00),
+    "gemini-4-hydrogen":       (1.50, 7.50),
+    "claude-fable-5.2":        (8.00, 40.00),
+    "kimi-k3.1-pro":           (2.30, 11.50),
+    "gpt-6.1-terra":           (1.00, 5.00),
+    "hy4":                     (0.417, 1.2505),
+    "inkling-2-small":         (0.30, 1.00),
+    "muse-ember":              (0.10, 0.50),
+    "particle-1":              (0.06, 0.50),
+    "nex-n2.6":                (0.12, 0.40),
+    "motif-3":                 (0.30, 1.20),
 }
 
 

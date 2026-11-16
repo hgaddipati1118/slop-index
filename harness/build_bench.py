@@ -92,6 +92,18 @@ META = {
     "deepseek-v4.1-flash-1017": ("DeepSeek V4.1 Flash (1017)", "DeepSeek"),
     "minimax-m3.1-flash":      ("MiniMax M3.1 Flash", "MiniMax"),
     "mercury-3":               ("Mercury 3", "Inception"),
+    "qwen4-max":               ("Qwen4 Max", "Alibaba"),
+    "gemini-4-carbon":         ("Gemini 4 Carbon", "Google"),
+    "gemini-4-hydrogen":       ("Gemini 4 Hydrogen", "Google"),
+    "claude-fable-5.2":        ("Fable 5.2", "Anthropic"),
+    "kimi-k3.1-pro":           ("Kimi K3.1 Pro", "Moonshot"),
+    "gpt-6.1-terra":           ("GPT-6.1 Terra", "OpenAI"),
+    "hy4":                     ("Hunyuan 4", "Tencent"),
+    "inkling-2-small":         ("Inkling 2 Small", "Thinking Machines"),
+    "muse-ember":              ("Muse Ember", "Meta"),
+    "particle-1":              ("Particle 1", "Particle"),
+    "nex-n2.6":                ("Nex N2.6", "Nex AGI"),
+    "motif-3":                 ("Motif 3", "Motif"),
 }
 
 # Pangram scores were produced by hand in the pangram.com browser (v3.3.2), and

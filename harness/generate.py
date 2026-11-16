@@ -73,6 +73,19 @@ COST_PER_GEN = {
     "deepseek-v4.1-flash-1017": 0.0010,
     "minimax-m3.1-flash": 0.0005,
     "mercury-3": 0.0008,
+    # 2026-11-15 additions, rounded UP from predecessors / 1-call probes.
+    "qwen4-max": 0.0070,
+    "gemini-4-carbon": 0.0045,
+    "gemini-4-hydrogen": 0.0040,
+    "claude-fable-5.2": 0.0260,
+    "kimi-k3.1-pro": 0.0200,
+    "gpt-6.1-terra": 0.0015,
+    "hy4": 0.0040,
+    "inkling-2-small": 0.0015,
+    "muse-ember": 0.0010,
+    "particle-1": 0.0005,
+    "nex-n2.6": 0.0007,
+    "motif-3": 0.0015,
 }
 DEFAULT_COST_PER_GEN = 0.0100  # conservative for an unmeasured model
 
