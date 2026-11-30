@@ -54,9 +54,14 @@ def main():
     for r in sorted(rows, key=lambda r: (r["scenario_id"], r["model"], r["sample"])):
         best.setdefault((r["scenario_id"], r["model"]), r)
 
+    # Superseded models (harness/superseded.json) keep their votes but are no longer served
+    # in new matchups, so the arena spends votes on the current roster.
+    superseded = {k for k in json.loads((pathlib.Path(__file__).parent / "superseded.json").read_text())
+                  if not k.startswith("_")}
     by_scen = defaultdict(list)
     for (scen, model), r in best.items():
-        by_scen[scen].append(r)
+        if model not in superseded:
+            by_scen[scen].append(r)
 
     rnd = random.Random(args.seed)
     appearances = defaultdict(int)
@@ -96,6 +101,10 @@ def main():
 
     rnd.shuffle(pairs)
     models = sorted({p[k]["model"] for p in pairs for k in ("a", "b")})
+    # The vote allowlist must keep EVERY roster model, superseded ones included: admin
+    # `recompute` drops any logged vote whose models are not on it, which would erase
+    # their history. So it is built from the full roster, not from the served pairs.
+    roster = sorted({r["model"] for r in rows})
 
     print(f"{len(pairs)} pairs over {len(by_scen)} scenarios, {len(models)} models")
     print(f"appearances: min {min(appearances.values())}, max {max(appearances.values())}")
@@ -104,10 +113,11 @@ def main():
 
     prompts = {r["scenario_id"]: r["user_prompt"] for r in rows}
 
+    print(f"served in matchups: {len(models)} models; vote allowlist: {len(roster)} models")
     print("\n--- paste into slop-game/api/_models.js ---")
     print("export const MODELS = new Set([")
     line = "  "
-    for m in models:
+    for m in roster:
         chunk = f'"{m}", '
         if len(line) + len(chunk) > 78:
             print(line.rstrip()); line = "  "

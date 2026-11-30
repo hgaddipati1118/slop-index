@@ -6,7 +6,7 @@
 // prints it, and update it in the SAME commit as public/pairs.json. A model
 // present in pairs.json but missing here has every vote silently dropped.
 export const MODELS = new Set([
-  "claude-fable-5", "claude-fable-5.1", "claude-fable-5.2",
+  "beam-1.0", "claude-fable-5", "claude-fable-5.1", "claude-fable-5.2",
   "claude-haiku-4-5", "claude-haiku-5.5", "claude-opus-4-8", "claude-opus-5",
   "claude-opus-5.5", "claude-sonnet-5", "claude-sonnet-5.5",
   "deepseek-v4-pro", "deepseek-v4-pro-0813", "deepseek-v4.1-flash",
@@ -21,11 +21,12 @@ export const MODELS = new Set([
   "gpt-6.2-astra-pro", "gpt-6.2-sol", "gpt-6.2-sol-pro", "grok-4.5",
   "grok-4.6", "grok-4.7", "hy4", "hy4-flash", "hy4-preview", "inkling",
   "inkling-2-mini", "inkling-2-small", "inkling-small", "kimi-k2p6",
-  "kimi-k3", "kimi-k3.1-pro", "mercury-2.5", "mercury-3", "mimo-v2.6-flash",
-  "minimax-m3", "minimax-m3.1-flash", "mistral-large", "mistral-large-4",
-  "motif-3", "muse-ember", "muse-spark-1.1", "muse-spark-1.3",
-  "muse-spark-open", "muse-wonder", "nemotron-3.5-lightning", "nex-n2.6",
-  "particle-1", "qwen3.7-flash", "qwen3.7-max", "qwen3.8-flash",
-  "qwen3.8-max", "qwen3.8-max-prime", "qwen4-max", "seed-2.1-turbo",
-  "solar-mini-4.5", "solar-pro-4" 
+  "kimi-k3", "kimi-k3.1-pro", "ling-3.2-flash", "mercury-2.5", "mercury-3",
+  "mimo-v2.6-flash", "minimax-m3", "minimax-m3.1-flash", "mistral-large",
+  "mistral-large-4", "motif-3", "muse-ember", "muse-spark-1.1",
+  "muse-spark-1.3", "muse-spark-open", "muse-wonder",
+  "nemotron-3.5-lightning", "nemotron-3.5-super", "nex-n2.6", "particle-1",
+  "qwen3.7-flash", "qwen3.7-max", "qwen3.8-flash", "qwen3.8-max",
+  "qwen3.8-max-prime", "qwen4-max", "seed-2.1-turbo", "solar-mini-4.5",
+  "solar-pro-4", "step-5" 
 ]);

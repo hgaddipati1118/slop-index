@@ -17,6 +17,7 @@
    "price_out": 6.0,
    "blended": 4.0,
    "pangram": 100,
+   "superseded_by": "mistral-large-4",
    "rank": 1,
    "spread": "1\u20135"
   },
@@ -37,6 +38,7 @@
    "price_out": 2.5,
    "blended": 1.5,
    "pangram": null,
+   "superseded_by": null,
    "rank": 2,
    "spread": "1\u20134"
   },
@@ -57,6 +59,7 @@
    "price_out": 1.0,
    "blended": 0.75,
    "pangram": null,
+   "superseded_by": null,
    "rank": 3,
    "spread": "1\u20134"
   },
@@ -77,6 +80,7 @@
    "price_out": 10.0,
    "blended": 6.0,
    "pangram": null,
+   "superseded_by": null,
    "rank": 4,
    "spread": "3\u20138"
   },
@@ -97,6 +101,7 @@
    "price_out": 4.5,
    "blended": 3.0,
    "pangram": null,
+   "superseded_by": null,
    "rank": 5,
    "spread": "3\u20138"
   },
@@ -117,6 +122,7 @@
    "price_out": 20.0,
    "blended": 12.0,
    "pangram": null,
+   "superseded_by": null,
    "rank": 6,
    "spread": "4\u20138"
   },
@@ -137,6 +143,7 @@
    "price_out": 25.0,
    "blended": 15.0,
    "pangram": null,
+   "superseded_by": "claude-opus-5.5",
    "rank": 7,
    "spread": "4\u20138"
   },
@@ -157,6 +164,7 @@
    "price_out": 50.0,
    "blended": 30.0,
    "pangram": 100,
+   "superseded_by": "claude-fable-5.2",
    "rank": 8,
    "spread": "6\u201310"
   },
@@ -177,6 +185,7 @@
    "price_out": 10.0,
    "blended": 6.0,
    "pangram": null,
+   "superseded_by": null,
    "rank": 9,
    "spread": "7\u201316"
   },
@@ -197,6 +206,7 @@
    "price_out": 50.0,
    "blended": 30.0,
    "pangram": null,
+   "superseded_by": "claude-fable-5.2",
    "rank": 10,
    "spread": "8\u201318"
   },
@@ -217,6 +227,7 @@
    "price_out": 50.0,
    "blended": 30.0,
    "pangram": null,
+   "superseded_by": "gpt-6.2-astra",
    "rank": 11,
    "spread": "9\u201319"
   },
@@ -237,6 +248,7 @@
    "price_out": 15.0,
    "blended": 8.75,
    "pangram": 100,
+   "superseded_by": "gpt-6.1-terra",
    "rank": 12,
    "spread": "9\u201319"
   },
@@ -257,6 +269,7 @@
    "price_out": 10.0,
    "blended": 6.0,
    "pangram": null,
+   "superseded_by": "gpt-6.2-sol",
    "rank": 13,
    "spread": "9\u201320"
   },
@@ -277,6 +290,7 @@
    "price_out": 25.0,
    "blended": 15.0,
    "pangram": 100,
+   "superseded_by": "claude-opus-5.5",
    "rank": 14,
    "spread": "12\u201323"
   },
@@ -297,6 +311,7 @@
    "price_out": 6.0,
    "blended": 3.5,
    "pangram": 100,
+   "superseded_by": "gpt-6-luna",
    "rank": 15,
    "spread": "10\u201323"
   },
@@ -317,6 +332,7 @@
    "price_out": 30.0,
    "blended": 17.5,
    "pangram": 100,
+   "superseded_by": "gpt-6.2-sol",
    "rank": 16,
    "spread": "10\u201324"
   },
@@ -337,6 +353,7 @@
    "price_out": 50.0,
    "blended": 30.0,
    "pangram": null,
+   "superseded_by": "gpt-6.2-astra-pro",
    "rank": 17,
    "spread": "10\u201325"
   },
@@ -357,6 +374,7 @@
    "price_out": 10.0,
    "blended": 6.0,
    "pangram": null,
+   "superseded_by": "gpt-6.2-sol-pro",
    "rank": 18,
    "spread": "11\u201322"
   },
@@ -377,6 +395,7 @@
    "price_out": 0.6,
    "blended": 0.38,
    "pangram": null,
+   "superseded_by": null,
    "rank": 19,
    "spread": "10\u201329"
   },
@@ -397,6 +416,7 @@
    "price_out": 0.47,
    "blended": 0.31,
    "pangram": null,
+   "superseded_by": null,
    "rank": 20,
    "spread": "11\u201330"
   },
@@ -417,6 +437,7 @@
    "price_out": 4.4,
    "blended": 2.9,
    "pangram": 100,
+   "superseded_by": "glm-5.3",
    "rank": 21,
    "spread": "13\u201329"
   },
@@ -437,6 +458,7 @@
    "price_out": 10.0,
    "blended": 6.0,
    "pangram": null,
+   "superseded_by": null,
    "rank": 22,
    "spread": "16\u201329"
   },
@@ -457,6 +479,7 @@
    "price_out": 10.0,
    "blended": 6.0,
    "pangram": 100,
+   "superseded_by": "claude-sonnet-5.5",
    "rank": 23,
    "spread": "15\u201328"
   },
@@ -477,6 +500,7 @@
    "price_out": 10.0,
    "blended": 6.0,
    "pangram": null,
+   "superseded_by": null,
    "rank": 24,
    "spread": "17\u201334"
   },
@@ -497,6 +521,7 @@
    "price_out": 10.0,
    "blended": 6.0,
    "pangram": null,
+   "superseded_by": null,
    "rank": 25,
    "spread": "18\u201333"
   },
@@ -517,6 +542,7 @@
    "price_out": 40.0,
    "blended": 24.0,
    "pangram": null,
+   "superseded_by": null,
    "rank": 26,
    "spread": "20\u201338"
   },
@@ -537,6 +563,7 @@
    "price_out": 3.75,
    "blended": 2.25,
    "pangram": null,
+   "superseded_by": null,
    "rank": 27,
    "spread": "23\u201344"
   },
@@ -557,6 +584,7 @@
    "price_out": 7.5,
    "blended": 5.0,
    "pangram": 100,
+   "superseded_by": "qwen4-max",
    "rank": 28,
    "spread": "24\u201345"
   },
@@ -577,6 +605,7 @@
    "price_out": 5.0,
    "blended": 3.0,
    "pangram": null,
+   "superseded_by": null,
    "rank": 29,
    "spread": "23\u201341"
   },
@@ -597,6 +626,7 @@
    "price_out": 6.0,
    "blended": 4.0,
    "pangram": null,
+   "superseded_by": "qwen4-max",
    "rank": 30,
    "spread": "23\u201344"
   },
@@ -617,6 +647,7 @@
    "price_out": 15.0,
    "blended": 9.0,
    "pangram": null,
+   "superseded_by": null,
    "rank": 31,
    "spread": "23\u201342"
   },
@@ -637,6 +668,7 @@
    "price_out": 10.0,
    "blended": 6.0,
    "pangram": null,
+   "superseded_by": "gpt-6.2-sol-pro",
    "rank": 32,
    "spread": "22\u201345"
   },
@@ -657,6 +689,7 @@
    "price_out": 3.75,
    "blended": 2.25,
    "pangram": null,
+   "superseded_by": "gemini-3.8-flash",
    "rank": 33,
    "spread": "26\u201347"
   },
@@ -677,6 +710,7 @@
    "price_out": 10.0,
    "blended": 6.0,
    "pangram": null,
+   "superseded_by": "gpt-6.2-sol",
    "rank": 34,
    "spread": "24\u201346"
   },
@@ -697,6 +731,7 @@
    "price_out": 12.0,
    "blended": 8.0,
    "pangram": null,
+   "superseded_by": null,
    "rank": 35,
    "spread": "16\u201349"
   },
@@ -717,6 +752,7 @@
    "price_out": 9.0,
    "blended": 5.25,
    "pangram": 100,
+   "superseded_by": "gemini-3.8-flash",
    "rank": 36,
    "spread": "27\u201347"
   },
@@ -737,6 +773,7 @@
    "price_out": 0.5,
    "blended": 0.3,
    "pangram": null,
+   "superseded_by": null,
    "rank": 37,
    "spread": "28\u201351"
   },
@@ -757,6 +794,7 @@
    "price_out": 5.0,
    "blended": 3.0,
    "pangram": null,
+   "superseded_by": null,
    "rank": 38,
    "spread": "27\u201349"
   },
@@ -777,6 +815,7 @@
    "price_out": 11.5,
    "blended": 6.9,
    "pangram": null,
+   "superseded_by": null,
    "rank": 39,
    "spread": "29\u201346"
   },
@@ -797,6 +836,7 @@
    "price_out": 4.25,
    "blended": 2.75,
    "pangram": null,
+   "superseded_by": null,
    "rank": 40,
    "spread": "30\u201353"
   },
@@ -817,6 +857,7 @@
    "price_out": 0.5,
    "blended": 0.3,
    "pangram": null,
+   "superseded_by": null,
    "rank": 41,
    "spread": "29\u201351"
   },
@@ -837,6 +878,7 @@
    "price_out": 4.5,
    "blended": 2.62,
    "pangram": 100,
+   "superseded_by": "gpt-6-luna",
    "rank": 42,
    "spread": "30\u201352"
   },
@@ -857,6 +899,7 @@
    "price_out": 1.2505,
    "blended": 0.83,
    "pangram": null,
+   "superseded_by": null,
    "rank": 43,
    "spread": "24\u201352"
   },
@@ -877,6 +920,7 @@
    "price_out": 15.0,
    "blended": 9.0,
    "pangram": null,
+   "superseded_by": null,
    "rank": 44,
    "spread": "31\u201353"
   },
@@ -897,6 +941,7 @@
    "price_out": 7.5,
    "blended": 4.5,
    "pangram": null,
+   "superseded_by": "gemini-3.8-flash",
    "rank": 45,
    "spread": "36\u201355"
   },
@@ -917,6 +962,7 @@
    "price_out": 6.0,
    "blended": 4.0,
    "pangram": null,
+   "superseded_by": null,
    "rank": 46,
    "spread": "35\u201357"
   },
@@ -937,6 +983,7 @@
    "price_out": 20.0,
    "blended": 12.0,
    "pangram": null,
+   "superseded_by": null,
    "rank": 47,
    "spread": "37\u201359"
   },
@@ -957,6 +1004,7 @@
    "price_out": 0.1405,
    "blended": 0.09,
    "pangram": null,
+   "superseded_by": null,
    "rank": 48,
    "spread": "34\u201357"
   },
@@ -977,6 +1025,7 @@
    "price_out": 40.0,
    "blended": 24.0,
    "pangram": null,
+   "superseded_by": null,
    "rank": 49,
    "spread": "38\u201360"
   },
@@ -997,6 +1046,7 @@
    "price_out": 0.5,
    "blended": 0.3,
    "pangram": null,
+   "superseded_by": null,
    "rank": 50,
    "spread": "38\u201361"
   },
@@ -1017,6 +1067,7 @@
    "price_out": 40.0,
    "blended": 24.0,
    "pangram": null,
+   "superseded_by": null,
    "rank": 51,
    "spread": "34\u201358"
   },
@@ -1037,6 +1088,7 @@
    "price_out": 1.0,
    "blended": 0.65,
    "pangram": null,
+   "superseded_by": null,
    "rank": 52,
    "spread": "36\u201361"
   },
@@ -1057,6 +1109,7 @@
    "price_out": 0.4,
    "blended": 0.26,
    "pangram": null,
+   "superseded_by": null,
    "rank": 53,
    "spread": "44\u201362"
   },
@@ -1077,6 +1130,7 @@
    "price_out": 7.5,
    "blended": 4.5,
    "pangram": null,
+   "superseded_by": null,
    "rank": 54,
    "spread": "45\u201361"
   },
@@ -1097,6 +1151,7 @@
    "price_out": 5.0,
    "blended": 3.0,
    "pangram": 100,
+   "superseded_by": "claude-haiku-5.5",
    "rank": 55,
    "spread": "44\u201367"
   },
@@ -1117,6 +1172,7 @@
    "price_out": 4.25,
    "blended": 2.75,
    "pangram": null,
+   "superseded_by": null,
    "rank": 56,
    "spread": "50\u201366"
   },
@@ -1137,6 +1193,7 @@
    "price_out": 12.0,
    "blended": 7.0,
    "pangram": 100,
+   "superseded_by": "gemini-4-argon",
    "rank": 57,
    "spread": "50\u201367"
   },
@@ -1157,6 +1214,7 @@
    "price_out": 4.4,
    "blended": 2.9,
    "pangram": null,
+   "superseded_by": null,
    "rank": 58,
    "spread": "49\u201369"
   },
@@ -1177,6 +1235,7 @@
    "price_out": 2.5,
    "blended": 1.67,
    "pangram": null,
+   "superseded_by": "hy4",
    "rank": 59,
    "spread": "45\u201367"
   },
@@ -1197,8 +1256,9 @@
    "price_out": 6.0,
    "blended": 4.0,
    "pangram": 100,
+   "superseded_by": "grok-4.7",
    "rank": 60,
-   "spread": "54\u201371"
+   "spread": "54\u201372"
   },
   {
    "id": "deepseek-v4-pro",
@@ -1217,8 +1277,9 @@
    "price_out": 3.48,
    "blended": 2.61,
    "pangram": 100,
+   "superseded_by": "deepseek-v4-pro-0813",
    "rank": 61,
-   "spread": "25\u201379"
+   "spread": "25\u201383"
   },
   {
    "id": "solar-pro-4",
@@ -1237,8 +1298,9 @@
    "price_out": 0.36,
    "blended": 0.22,
    "pangram": null,
+   "superseded_by": null,
    "rank": 62,
-   "spread": "53\u201373"
+   "spread": "53\u201374"
   },
   {
    "id": "qwen3.7-flash",
@@ -1257,8 +1319,9 @@
    "price_out": 0.13,
    "blended": 0.08,
    "pangram": null,
+   "superseded_by": "qwen3.8-flash",
    "rank": 63,
-   "spread": "56\u201374"
+   "spread": "56\u201375"
   },
   {
    "id": "deepseek-v4.1-flash-1017",
@@ -1277,8 +1340,9 @@
    "price_out": 1.2,
    "blended": 0.75,
    "pangram": null,
+   "superseded_by": null,
    "rank": 64,
-   "spread": "55\u201371"
+   "spread": "55\u201372"
   },
   {
    "id": "glm-5.3-prime",
@@ -1297,8 +1361,9 @@
    "price_out": 8.8,
    "blended": 5.8,
    "pangram": null,
+   "superseded_by": null,
    "rank": 65,
-   "spread": "55\u201373"
+   "spread": "55\u201374"
   },
   {
    "id": "grok-4.6",
@@ -1317,6 +1382,7 @@
    "price_out": 6.0,
    "blended": 4.0,
    "pangram": null,
+   "superseded_by": "grok-4.7",
    "rank": 66,
    "spread": "54\u201373"
   },
@@ -1337,8 +1403,9 @@
    "price_out": 1.2,
    "blended": 0.75,
    "pangram": 100,
+   "superseded_by": null,
    "rank": 67,
-   "spread": "59\u201374"
+   "spread": "59\u201375"
   },
   {
    "id": "muse-ember",
@@ -1357,6 +1424,7 @@
    "price_out": 0.5,
    "blended": 0.3,
    "pangram": null,
+   "superseded_by": null,
    "rank": 68,
    "spread": "55\u201374"
   },
@@ -1377,8 +1445,9 @@
    "price_out": 4.25,
    "blended": 2.75,
    "pangram": 100,
+   "superseded_by": "muse-spark-1.3",
    "rank": 69,
-   "spread": "55\u201374"
+   "spread": "55\u201375"
   },
   {
    "id": "inkling",
@@ -1397,8 +1466,9 @@
    "price_out": 4.05,
    "blended": 2.52,
    "pangram": null,
+   "superseded_by": null,
    "rank": 70,
-   "spread": "61\u201375"
+   "spread": "61\u201377"
   },
   {
    "id": "deepseek-v4.1-flash",
@@ -1417,8 +1487,30 @@
    "price_out": 0.6,
    "blended": 0.38,
    "pangram": null,
+   "superseded_by": "deepseek-v4.1-flash-1017",
    "rank": 71,
-   "spread": "60\u201374"
+   "spread": "60\u201376"
+  },
+  {
+   "id": "step-5",
+   "name": "Step-5",
+   "lab": "StepFun",
+   "overall": 22.3,
+   "email": 21.8,
+   "social": 23.6,
+   "essay": 26.2,
+   "slack": 17.7,
+   "conciseness": 5.9,
+   "templating": 39.7,
+   "rhythm": 7.9,
+   "tells": 33.9,
+   "price_in": 1.0,
+   "price_out": 2.7,
+   "blended": 1.85,
+   "pangram": null,
+   "superseded_by": null,
+   "rank": 72,
+   "spread": "61\u201376"
   },
   {
    "id": "particle-1",
@@ -1437,8 +1529,9 @@
    "price_out": 0.5,
    "blended": 0.28,
    "pangram": null,
-   "rank": 72,
-   "spread": "63\u201375"
+   "superseded_by": null,
+   "rank": 73,
+   "spread": "64\u201377"
   },
   {
    "id": "mercury-3",
@@ -1457,8 +1550,9 @@
    "price_out": 0.35,
    "blended": 0.22,
    "pangram": null,
-   "rank": 73,
-   "spread": "65\u201375"
+   "superseded_by": null,
+   "rank": 74,
+   "spread": "65\u201378"
   },
   {
    "id": "solar-mini-4.5",
@@ -1477,8 +1571,9 @@
    "price_out": 0.04,
    "blended": 0.03,
    "pangram": null,
-   "rank": 74,
-   "spread": "66\u201377"
+   "superseded_by": null,
+   "rank": 75,
+   "spread": "66\u201381"
   },
   {
    "id": "kimi-k2p6",
@@ -1497,8 +1592,9 @@
    "price_out": 4.0,
    "blended": 2.48,
    "pangram": 100,
-   "rank": 75,
-   "spread": "67\u201378"
+   "superseded_by": "kimi-k3",
+   "rank": 76,
+   "spread": "67\u201381"
   },
   {
    "id": "mercury-2.5",
@@ -1517,8 +1613,51 @@
    "price_out": 0.15,
    "blended": 0.1,
    "pangram": null,
-   "rank": 76,
-   "spread": "69\u201377"
+   "superseded_by": "mercury-3",
+   "rank": 77,
+   "spread": "69\u201380"
+  },
+  {
+   "id": "nemotron-3.5-super",
+   "name": "Nemotron 3.5 Super",
+   "lab": "Nvidia",
+   "overall": 20.9,
+   "email": 26.6,
+   "social": 18.5,
+   "essay": 20.2,
+   "slack": 18.2,
+   "conciseness": 2.3,
+   "templating": 36.9,
+   "rhythm": 20.1,
+   "tells": 33.7,
+   "price_in": 0.15,
+   "price_out": 0.45,
+   "blended": 0.3,
+   "pangram": null,
+   "superseded_by": null,
+   "rank": 78,
+   "spread": "71\u201381"
+  },
+  {
+   "id": "ling-3.2-flash",
+   "name": "Ling 3.2 Flash",
+   "lab": "inclusionAI",
+   "overall": 19.7,
+   "email": 27.6,
+   "social": 19.4,
+   "essay": 14.6,
+   "slack": 17.4,
+   "conciseness": 5.4,
+   "templating": 37.2,
+   "rhythm": 12.5,
+   "tells": 24.9,
+   "price_in": 0.3,
+   "price_out": 0.9,
+   "blended": 0.6,
+   "pangram": null,
+   "superseded_by": null,
+   "rank": 79,
+   "spread": "75\u201382"
   },
   {
    "id": "deepseek-v4-pro-0813",
@@ -1537,8 +1676,9 @@
    "price_out": 1.74,
    "blended": 1.16,
    "pangram": null,
-   "rank": 77,
-   "spread": "74\u201379"
+   "superseded_by": null,
+   "rank": 80,
+   "spread": "75\u201383"
   },
   {
    "id": "inkling-small",
@@ -1557,8 +1697,30 @@
    "price_out": 1.2,
    "blended": 0.82,
    "pangram": null,
-   "rank": 78,
-   "spread": "75\u201379"
+   "superseded_by": "inkling-2-small",
+   "rank": 81,
+   "spread": "76\u201383"
+  },
+  {
+   "id": "beam-1.0",
+   "name": "Beam 1.0",
+   "lab": "Reflection",
+   "overall": 19.2,
+   "email": 22.3,
+   "social": 17.8,
+   "essay": 20.0,
+   "slack": 16.9,
+   "conciseness": 2.3,
+   "templating": 36.4,
+   "rhythm": 11.3,
+   "tells": 30.0,
+   "price_in": 0.3,
+   "price_out": 1.0,
+   "blended": 0.65,
+   "pangram": null,
+   "superseded_by": null,
+   "rank": 82,
+   "spread": "75\u201383"
   },
   {
    "id": "mistral-large-4",
@@ -1577,8 +1739,9 @@
    "price_out": 4.18,
    "blended": 2.77,
    "pangram": null,
-   "rank": 79,
-   "spread": "77\u201381"
+   "superseded_by": null,
+   "rank": 83,
+   "spread": "79\u201385"
   },
   {
    "id": "nemotron-3.5-lightning",
@@ -1597,8 +1760,9 @@
    "price_out": 0.2,
    "blended": 0.14,
    "pangram": null,
-   "rank": 80,
-   "spread": "78\u201383"
+   "superseded_by": null,
+   "rank": 84,
+   "spread": "81\u201387"
   },
   {
    "id": "inkling-2-mini",
@@ -1617,8 +1781,9 @@
    "price_out": 0.24,
    "blended": 0.15,
    "pangram": null,
-   "rank": 81,
-   "spread": "79\u201383"
+   "superseded_by": null,
+   "rank": 85,
+   "spread": "83\u201387"
   },
   {
    "id": "motif-3",
@@ -1637,8 +1802,9 @@
    "price_out": 1.2,
    "blended": 0.75,
    "pangram": null,
-   "rank": 82,
-   "spread": "80\u201383"
+   "superseded_by": null,
+   "rank": 86,
+   "spread": "84\u201387"
   },
   {
    "id": "echo",
@@ -1657,8 +1823,9 @@
    "price_out": 2.5,
    "blended": 1.75,
    "pangram": null,
-   "rank": 83,
-   "spread": "80\u201383"
+   "superseded_by": null,
+   "rank": 87,
+   "spread": "84\u201387"
   }
  ],
  "tie_groups": [
@@ -1742,6 +1909,7 @@
    "muse-spark-1.1",
    "inkling",
    "deepseek-v4.1-flash",
+   "step-5",
    "particle-1",
    "mercury-3",
    "solar-mini-4.5"
@@ -1749,8 +1917,11 @@
   [
    "kimi-k2p6",
    "mercury-2.5",
+   "nemotron-3.5-super",
+   "ling-3.2-flash",
    "deepseek-v4-pro-0813",
    "inkling-small",
+   "beam-1.0",
    "mistral-large-4",
    "nemotron-3.5-lightning"
   ],
@@ -1761,8 +1932,8 @@
   ]
  ],
  "meta": {
-  "n_models": 83,
-  "n_outputs": 92475,
+  "n_models": 87,
+  "n_outputs": 96955,
   "scenarios": 112,
   "domains": [
    "email",
@@ -1776,7 +1947,7 @@
    "rhythm": 0.2,
    "tells": 0.15
   },
-  "run_id": "full-merged-v7",
-  "pangram_note": "18 of 83 models carry a pangram.com (v3.3.2) browser score; every scored one = 100% AI, High confidence. Models added after that pass show null and have NOT been run through the detector."
+  "run_id": "full-merged-v8",
+  "pangram_note": "18 of 87 models carry a pangram.com (v3.3.2) browser score; every scored one = 100% AI, High confidence. Models added after that pass show null and have NOT been run through the detector."
  }
 }

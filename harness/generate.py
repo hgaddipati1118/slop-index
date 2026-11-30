@@ -99,6 +99,10 @@ COST_PER_GEN = {
     "solar-pro-4": 0.0002,
     "solar-mini-4.5": 0.0001,
     "inkling": 0.0060,  # 1.5x measured probe
+    "step-5": 0.0060,
+    "beam-1.0": 0.0025,
+    "nemotron-3.5-super": 0.0012,
+    "ling-3.2-flash": 0.0025,
     "echo": 0.0030,
     "ink": 0.0001,  # free benchmark key from Egoist
 }

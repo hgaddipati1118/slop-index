@@ -198,13 +198,14 @@
   <div class="doc-eyebrow">Generation</div>
   <h2>Same task, real output, no cherry-picking</h2>
   <p>Every model faced the <b>identical 112 scenarios</b> across the four domains, <b>ten samples each</b>, for
-    <b>92,475 real, unedited generations</b> in total. Each scenario is a hand-written brief with a persona, a recipient
+    <b>96,955 real, unedited generations</b> in total. Each scenario is a hand-written brief with a persona, a recipient
     and the prior context of the exchange, so the model writes to a real situation (a specific email to answer, a launch
     post to draft, an essay prompt) instead of a bare instruction. Models ran at their default settings (reasoning effort
     disclosed per model), and we never picked the best of a batch. What the model produced is what got scored, and every
     scenario, prompt and generation is published in the repo (<code>runs/full-merged/outputs.jsonl</code>).</p>
+  <p id="versions"><b>Older versions.</b> Every model we have ever run stays in the data, and nothing is re-scored or removed. A model counts as <b>superseded</b> once a newer version of the same line and tier is on the board (Opus 5 after Opus 5.5, GPT-6.1 Sol after GPT-6.2 Sol, Gemini 3.7 Flash after Gemini 3.8 Flash). Superseded models are hidden from the default leaderboard view (use &ldquo;Show all versions&rdquo;) and no longer appear in new arena matchups, so votes go to models people actually use; the votes they already have still count. A model is never retired for its price or its score, only for being replaced by its own successor. The full mapping is in the repo (<code>harness/superseded.json</code>).</p>
   <p id="echo"><b>Our own model.</b> The Slop Index is built by Slashy, and since November 2026 the board includes <b>Echo</b>, Slashy&rsquo;s writing model (labelled &ldquo;Slashy (ours)&rdquo;). Echo is tuned to write like a person, which is the thing this benchmark measures, so treat its rank with that in mind. It gets no special handling: the same 112 scenarios and scaffold, ten samples each, called through its public API (<code>api.slashy.com/v1</code>) at default settings, scored by the same code, and shown anonymously in the arena like everyone else. Its outputs are in the published dataset so anyone can check them.</p>
-  <p>The four mechanical axes are computed per-sample and averaged; each is then min-max normalised across the 83 models
+  <p>The four mechanical axes are computed per-sample and averaged; each is then min-max normalised across the 87 models
     so the sloppiest becomes 100 and the cleanest 0 on that axis, the same direction as the Slop Score. This is what gives every axis real spread instead of a
     cluster of near-identical numbers, you can see exactly where a model wins or loses.</p>
 
@@ -240,7 +241,7 @@
 
   <div class="doc-eyebrow">Reproduce it</div>
   <h2>Open method, open data</h2>
-  <p>Everything is public: the harness, the 112 scenarios, the scoring code, and all 92,475 raw generations. The repo
+  <p>Everything is public: the harness, the 112 scenarios, the scoring code, and all 96,955 raw generations. The repo
     ships an agent playbook (<code>AGENTS.md</code>) that walks an agent, or you, through sourcing the datasets and
     reproducing every number end to end.</p>
   <div class="repro">

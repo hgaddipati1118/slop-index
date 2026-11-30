@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The Slop Index: which AI writes the least like AI?</title>
-<meta name="description" content="A benchmark ranking 83 frontier LLMs by how much recognizable AI slop they write, measured against real pre-AI human writing and by blind human vote. Open method, open data.">
+<meta name="description" content="A benchmark ranking 87 frontier LLMs by how much recognizable AI slop they write, measured against real pre-AI human writing and by blind human vote. Open method, open data.">
 <meta property="og:title" content="The Slop Index">
-<meta property="og:description" content="83 frontier models, ranked by how much they write like AI slop, measured against pre-AI human writing and by blind human vote.">
+<meta property="og:description" content="87 frontier models, ranked by how much they write like AI slop, measured against pre-AI human writing and by blind human vote.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://theslopindex.com">
 <meta property="og:image" content="https://theslopindex.com/og.png">
@@ -219,11 +219,11 @@
         <figure class="panel">
           <i class="bt"></i><i class="bb"></i><i class="bl"></i><i class="br"></i>
           <span class="edge l">FIG_001</span>
-          <span class="edge r">[ 83 FRONTIER MODELS ]</span>
+          <span class="edge r">[ 87 FRONTIER MODELS ]</span>
           <div class="bhead"><span>The board, live</span><span>&darr; sloppiest first</span></div>
           <div id="board" style="font-family:var(--px);font-size:11px;color:rgba(0,0,0,.5)">READING THE BOARD&hellip;</div>
           <figcaption class="figcap">
-            <span>83 MODELS &middot; 112 SCENARIOS &middot; 92,475 GENERATIONS</span>
+            <span>87 MODELS &middot; 112 SCENARIOS &middot; 96,955 GENERATIONS</span>
             <span><b>SCORE = SLOP, 0&ndash;100, HIGHER IS WORSE</b></span>
           </figcaption>
         </figure>
@@ -337,7 +337,8 @@ function computeScores(crowd){
   });
 }
 function renderBoard(){
-  const rows=[...DATA.models].sort((a,b)=>b.slop-a.slop);
+  // current models only (newest version of each line); the leaderboard page has the all-versions toggle
+  const rows=[...DATA.models].filter(m=>!m.superseded_by).sort((a,b)=>b.slop-a.slop);
   const vs=rows.map(r=>r.slop),mn=Math.min(...vs),mx=Math.max(...vs);
   $('board').innerHTML=rows.map((r,n)=>{
     const t=n/Math.max(1,rows.length-1);

@@ -135,6 +135,10 @@ MODELS = {
     "inkling": "openrouter/thinkingmachines/inkling",  # 2026-07-17 flagship, never added before
     # Slashy's own writing model (disclosed on the site). Public OpenAI-compatible API, personal key
     # from labs.slashy.com/keys in SLASHY_API_KEY. Server-side default sampler (temp 1.0, min_p 0.1).
+    "step-5": "openrouter/stepfun/step-5",  # 2026-11-30 addition
+    "beam-1.0": "openrouter/reflection/beam-1.0-501b-a23b",  # 2026-11-30 addition
+    "nemotron-3.5-super": "openrouter/nvidia/nemotron-3.5-super-vl",  # 2026-11-30 addition
+    "ling-3.2-flash": "openrouter/inclusionai/ling-3.2-flash",  # 2026-11-30 addition
     "echo": "openai/echo",
     # Egoist Machines' Ink, called through its prompt-writing endpoint (POST /api/v1/writes) like any
     # other model. Writes take only a `prompt` (no system role), so the scaffold is prepended to the brief.
@@ -258,6 +262,10 @@ PRICES = {
     "solar-pro-4": (0.09, 0.36),
     "solar-mini-4.5": (0.01, 0.04),
     "inkling": (1.00, 4.05),
+    "step-5": (1.0, 2.7),
+    "beam-1.0": (0.3, 1.0),
+    "nemotron-3.5-super": (0.15, 0.45),
+    "ling-3.2-flash": (0.3, 0.9),
     "echo": (1.00, 2.50),  # labs.slashy.com list price
 }
 

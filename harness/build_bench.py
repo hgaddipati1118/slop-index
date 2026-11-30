@@ -116,6 +116,10 @@ META = {
     "solar-pro-4": ("Solar Pro 4", "Upstage"),
     "solar-mini-4.5": ("Solar Mini 4.5", "Upstage"),
     "inkling": ("Inkling", "Thinking Machines"),
+    "step-5": ("Step-5", "StepFun"),
+    "beam-1.0": ("Beam 1.0", "Reflection"),
+    "nemotron-3.5-super": ("Nemotron 3.5 Super", "Nvidia"),
+    "ling-3.2-flash": ("Ling 3.2 Flash", "inclusionAI"),
     "echo": ("Echo", "Slashy (ours)"),
     "ink": ("Ink", "Egoist Machines"),
 }
@@ -126,6 +130,14 @@ META = {
 # "15 of 18". Rather than guess which three were unscored, carry forward exactly
 # what is already published and give genuinely new models null. Never copy a 100
 # onto a model that was not run through the detector.
+# Superseded = a newer version of the same line and tier is on the board (harness/superseded.json).
+SUPERSEDED = {k: v for k, v in json.loads((pathlib.Path(__file__).parent / "superseded.json").read_text()).items()
+              if not k.startswith("_")}
+for _old, _new in SUPERSEDED.items():
+    assert _old in META and _new in META, f"superseded.json names an unknown model: {_old} -> {_new}"
+    assert _new not in SUPERSEDED, f"successor {_new} is itself superseded; point {_old} at the newest"
+
+
 def carry_pangram():
     try:
         prev = json.loads(BENCH.read_text())
@@ -183,6 +195,7 @@ def main():
         rec["price_out"] = pout
         rec["blended"] = round((pin + pout) / 2, 2) if pin is not None else None
         rec["pangram"] = prev_pangram.get(m)   # None for models new to the board
+        rec["superseded_by"] = SUPERSEDED.get(m)   # hidden by default + out of arena matchups
         out.append(rec)
 
     out.sort(key=lambda r: -(r["overall"] or 0))   # rank 1 = SLOPPIEST

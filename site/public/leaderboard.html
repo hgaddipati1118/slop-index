@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The Leaderboard · The Slop Index</title>
-<meta name="description" content="Live ranking of 83 frontier LLMs by Slop Score: how much each writes like a chatbot, not a person. #1 is the sloppiest. Blends a live human vote with four mechanical axes.">
+<meta name="description" content="Live ranking of 87 frontier LLMs by Slop Score: how much each writes like a chatbot, not a person. #1 is the sloppiest. Blends a live human vote with four mechanical axes.">
 <meta property="og:title" content="The Slop Index · Leaderboard">
-<meta property="og:description" content="83 frontier models ranked by how much they write like AI slop, by machine and by blind human vote.">
+<meta property="og:description" content="87 frontier models ranked by how much they write like AI slop, by machine and by blind human vote.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://theslopindex.com/leaderboard">
 <meta property="og:image" content="https://theslopindex.com/og.png">
@@ -135,7 +135,7 @@
   <div class="wrap">
     <span class="eyebrow">The board · live</span>
     <h1>Every model, ranked</h1>
-    <p class="thesis">83 frontier models scored by <b>Slop Score</b>, how much each writes like a chatbot and not a
+    <p class="thesis">87 frontier models scored by <b>Slop Score</b>, how much each writes like a chatbot and not a
       person. It blends the live arena vote (40%) with four mechanical axes against pre-AI writing. Higher is worse,
       and #1 is the sloppiest model on the board.</p>
     <span class="livepill"><span class="dot"></span><span id="votecount">loading the crowd vote…</span></span>
@@ -222,7 +222,7 @@
     <h2 class="sec-h">Open method, open data</h2>
     <p class="sec-sub" style="margin-bottom:22px">No LLM judges scoring other LLMs. Every mechanical number is measured
       against writing that provably predates ChatGPT. The harness and scenarios are
-      <a href="https://github.com/hgaddipati1118/slop-index" target="_blank" rel="noopener" style="color:var(--blue);font-weight:600;text-decoration:underline;text-underline-offset:2px">on GitHub</a>, and all 92,475 raw
+      <a href="https://github.com/hgaddipati1118/slop-index" target="_blank" rel="noopener" style="color:var(--blue);font-weight:600;text-decoration:underline;text-underline-offset:2px">on GitHub</a>, and all 96,955 raw
       generations are <a href="https://huggingface.co/datasets/hgaddipati/slop-index" target="_blank" rel="noopener" style="color:var(--blue);font-weight:600;text-decoration:underline;text-underline-offset:2px">on Hugging Face →</a></p>
     <div class="method">
       <div class="mcard"><h3>Human baselines, pre-Oct-2022</h3><p>Slop is measured as distance from genuine human writing
@@ -232,7 +232,7 @@
         and tells at <code>15%</code> each. Every axis is normalised to a 0–100 slop scale, higher = sloppier, before
         blending.</p></div>
       <div class="mcard"><h3>Same task, real output</h3><p>Every model got the identical 112 scenarios across four
-        domains, ten samples each, for <b>92,475</b> real, unedited generations. Default settings, no cherry-picking.</p></div>
+        domains, ten samples each, for <b>96,955</b> real, unedited generations. Default settings, no cherry-picking.</p></div>
       <div class="mcard"><h3>Two independent lenses</h3><p>The mechanical index measures slop by rule; the arena measures
         it by vote. Where they agree, the signal is strong. <a href="/methodology" style="color:var(--blue);font-weight:600;text-decoration:underline;text-underline-offset:2px">Full methodology →</a></p></div>
     </div>
@@ -261,7 +261,12 @@ const CODE={'Anthropic':'A','OpenAI':'O','Google':'G','xAI':'X','Moonshot':'K','
   'Zhipu':'Z','Alibaba':'Q','MiniMax':'MM','Mistral':'ML','Meta':'M','Tencent':'TC','Thinking Machines':'TM','ByteDance':'BD','Inception':'IN','Nvidia':'NV','Particle':'PA','Nex AGI':'NX','Motif':'MT'};
 let LOGOS={};
 const logo=lab=>(LOGOS[lab]||`<span class="mono">${CODE[lab]||(lab||'?')[0]}</span>`);
-let DATA=null, dom='overall', byId={}, DOMVOTES={};
+let DATA=null, dom='overall', byId={}, DOMVOTES={}, SHOWALL=false;
+try{ SHOWALL=localStorage.getItem('slopShowAll')==='1'; }catch(e){}
+// Default view = current models only: a model is hidden once a newer version of the same line
+// and tier is on the board (bench.json superseded_by). Scores are still computed across every
+// model, so a number never changes when the toggle flips; only which rows are shown does.
+const shown=()=>DATA.models.filter(m=>SHOWALL||!m.superseded_by);
 const $=id=>document.getElementById(id);
 const r0=v=>v==null?'-':Math.round(v);
 const nameOf=id=>(byId[id]||{}).name||id, labOf=id=>(byId[id]||{}).lab||'';
@@ -329,9 +334,10 @@ function computeScores(crowd){
 }
 
 function renderBand(crowd){
-  const rows=[...DATA.models].sort((a,b)=>b.slop-a.slop);
+  const rows=[...shown()].sort((a,b)=>b.slop-a.slop);
   const sloppiest=rows[0], cleanest=rows[rows.length-1];
-  const flagged=(crowd.rows&&crowd.rows.length)?nameOf(crowd.rows[crowd.rows.length-1].model):'-';
+  const crow=(crowd.rows||[]).filter(r=>SHOWALL||!(byId[r.model]||{}).superseded_by);
+  const flagged=crow.length?nameOf(crow[crow.length-1].model):'-';
   const total=(crowd&&crowd.totalVotes)||0;
   $('band').innerHTML=[
     ['hot','Most AI slop',sloppiest.name,`Slop Score ${r0(sloppiest.slop)} · ${sloppiest.lab}`],
@@ -341,13 +347,16 @@ function renderBand(crowd){
 }
 
 function renderTabs(){
-  $('tabs').innerHTML=DOMAINS.map(([k,l])=>`<button class="tab${k===dom?' on':''}" data-k="${k}">${l}</button>`).join('');
-  [...$('tabs').children].forEach(b=>b.onclick=()=>{dom=b.dataset.k;renderTabs();renderChart();});
+  $('tabs').innerHTML=DOMAINS.map(([k,l])=>`<button class="tab${k===dom?' on':''}" data-k="${k}">${l}</button>`).join('')
+    +`<button class="tab${SHOWALL?' on':''}" id="allv" style="margin-left:auto" title="Include older versions that a newer release of the same line has replaced">${SHOWALL?'Showing all versions':'Show all versions'}</button>`;
+  [...$('tabs').children].forEach(b=>{ if(b.id==='allv') return; b.onclick=()=>{dom=b.dataset.k;renderTabs();renderChart();}; });
+  $('allv').onclick=()=>{ SHOWALL=!SHOWALL; try{localStorage.setItem('slopShowAll',SHOWALL?'1':'0');}catch(e){}
+    renderTabs(); refresh(); };
 }
 
 function renderChart(){
   const key=dom==='overall'?'slop':('s_'+dom);
-  const rows=[...DATA.models].filter(r=>r[key]!=null).sort((a,b)=>b[key]-a[key]);
+  const rows=[...shown()].filter(r=>r[key]!=null).sort((a,b)=>b[key]-a[key]);
   $('chart').innerHTML=rows.map((r,n)=>{
     const v=r[key], t=(100-v)/100, h=Math.round(60+(v/100)*285);
     return `<div class="col${n===0?' top':''}">
@@ -360,15 +369,15 @@ function renderChart(){
   const dlabel=(DOMAINS.find(([k])=>k===dom)||['',''])[1];
   const dv=DOMVOTES[dom]||0;
   $('tabnote').innerHTML = dom==='overall'
-    ? '<b>Slop Score</b> &middot; blends the 40% arena vote with the four machine axes &middot; higher = sloppier &middot; relative across the '+DATA.models.length+' models'
+    ? '<b>Slop Score</b> &middot; blends the 40% arena vote with the four machine axes &middot; higher = sloppier &middot; '+(SHOWALL?'all '+DATA.models.length+' models, including older versions':'the '+shown().length+' current models (newest version of each line; '+(DATA.models.length-shown().length)+' older versions hidden)')
     : `<b>${dlabel}</b> &middot; 40% the <b>${dv}</b> arena vote${dv===1?'':'s'} cast on ${dlabel.toLowerCase()} pairs + 60% machine measurement vs the pre-AI baseline${dv<100?' &middot; early votes, still noisy':''}`;
 }
 
 function renderTable(){
-  const rows=[...DATA.models].sort((a,b)=>b.slop-a.slop);
+  const rows=[...shown()].sort((a,b)=>b.slop-a.slop);
   $('tbody').innerHTML=rows.map((r,n)=>`<tr>
       <td class="rank l">${n+1}</td>
-      <td class="l"><span class="mlogo">${logo(r.lab)}</span><span class="mname">${r.name}</span><span class="lab">${r.lab}</span></td>
+      <td class="l"><span class="mlogo">${logo(r.lab)}</span><span class="mname">${r.name}</span><span class="lab">${r.lab}${r.superseded_by?' · replaced by '+nameOf(r.superseded_by):''}</span></td>
       <td class="si">${r0(r.slop)}</td>
       <td>${r0(r.sArena)}</td>
       <td>${r0(r.sConcise)}</td><td>${r0(r.sTempl)}</td><td>${r0(r.sRhythm)}</td><td>${r0(r.sTells)}</td>
@@ -377,7 +386,7 @@ function renderTable(){
 
 function renderScatter(){
   const W=920,H=470,pl=52,pr=118,pt=22,pb=54;
-  const rows=DATA.models.filter(r=>r.blended!=null);
+  const rows=shown().filter(r=>r.blended!=null);
   const xs=rows.map(r=>Math.log10(r.blended)), ys=rows.map(r=>r.slop);
   const xmin=Math.min(...xs)-.08, xmax=Math.max(...xs)+.08;
   const ymin=Math.max(0,Math.min(...ys)-6), ymax=Math.min(100,Math.max(...ys)+6);
@@ -421,7 +430,7 @@ function renderCrowdChart(crowd){
   // The API sorts by Elo descending (most human first). The page reads sloppiest first, so
   // reverse it: #1 here is the model the crowd flagged most. The Elo number itself stays raw
   // and keeps its native direction (a rating, where lower = lost more often).
-  rows=[...rows].reverse();
+  rows=[...rows].reverse().filter(r=>SHOWALL||!(byId[r.model]||{}).superseded_by);
   el.innerHTML=rows.map((r,n)=>{
     const hNorm=(+r.elo-mn)/span, slopNorm=1-hNorm, h=Math.round(96+slopNorm*250);
     return `<div class="col${n===0?' top':''}">
