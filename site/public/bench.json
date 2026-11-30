@@ -18,7 +18,7 @@
    "blended": 4.0,
    "pangram": 100,
    "rank": 1,
-   "spread": "1\u20134"
+   "spread": "1\u20135"
   },
   {
    "id": "seed-2.1-turbo",
@@ -38,7 +38,27 @@
    "blended": 1.5,
    "pangram": null,
    "rank": 2,
-   "spread": "1\u20133"
+   "spread": "1\u20134"
+  },
+  {
+   "id": "mimo-v2.6-flash",
+   "name": "MiMo V2.6 Flash",
+   "lab": "Xiaomi",
+   "overall": 39.8,
+   "email": 43.6,
+   "social": 48.0,
+   "essay": 35.3,
+   "slack": 32.2,
+   "conciseness": 19.4,
+   "templating": 77.9,
+   "rhythm": 9.9,
+   "tells": 29.7,
+   "price_in": 0.5,
+   "price_out": 1.0,
+   "blended": 0.75,
+   "pangram": null,
+   "rank": 3,
+   "spread": "1\u20134"
   },
   {
    "id": "claude-sonnet-5.5",
@@ -57,8 +77,8 @@
    "price_out": 10.0,
    "blended": 6.0,
    "pangram": null,
-   "rank": 3,
-   "spread": "2\u20137"
+   "rank": 4,
+   "spread": "3\u20138"
   },
   {
    "id": "qwen4-max",
@@ -77,8 +97,8 @@
    "price_out": 4.5,
    "blended": 3.0,
    "pangram": null,
-   "rank": 4,
-   "spread": "2\u20137"
+   "rank": 5,
+   "spread": "3\u20138"
   },
   {
    "id": "claude-opus-5.5",
@@ -97,8 +117,8 @@
    "price_out": 20.0,
    "blended": 12.0,
    "pangram": null,
-   "rank": 5,
-   "spread": "3\u20137"
+   "rank": 6,
+   "spread": "4\u20138"
   },
   {
    "id": "claude-opus-5",
@@ -117,8 +137,8 @@
    "price_out": 25.0,
    "blended": 15.0,
    "pangram": null,
-   "rank": 6,
-   "spread": "3\u20137"
+   "rank": 7,
+   "spread": "4\u20138"
   },
   {
    "id": "claude-fable-5",
@@ -137,8 +157,8 @@
    "price_out": 50.0,
    "blended": 30.0,
    "pangram": 100,
-   "rank": 7,
-   "spread": "5\u20139"
+   "rank": 8,
+   "spread": "6\u201310"
   },
   {
    "id": "gemini-4-argon",
@@ -157,8 +177,8 @@
    "price_out": 10.0,
    "blended": 6.0,
    "pangram": null,
-   "rank": 8,
-   "spread": "6\u201315"
+   "rank": 9,
+   "spread": "7\u201316"
   },
   {
    "id": "claude-fable-5.1",
@@ -177,8 +197,8 @@
    "price_out": 50.0,
    "blended": 30.0,
    "pangram": null,
-   "rank": 9,
-   "spread": "7\u201317"
+   "rank": 10,
+   "spread": "8\u201318"
   },
   {
    "id": "gpt-6-astra",
@@ -197,8 +217,8 @@
    "price_out": 50.0,
    "blended": 30.0,
    "pangram": null,
-   "rank": 10,
-   "spread": "8\u201318"
+   "rank": 11,
+   "spread": "9\u201319"
   },
   {
    "id": "gpt-5.6-terra",
@@ -217,8 +237,8 @@
    "price_out": 15.0,
    "blended": 8.75,
    "pangram": 100,
-   "rank": 11,
-   "spread": "8\u201318"
+   "rank": 12,
+   "spread": "9\u201319"
   },
   {
    "id": "gpt-6.1-sol",
@@ -237,8 +257,8 @@
    "price_out": 10.0,
    "blended": 6.0,
    "pangram": null,
-   "rank": 12,
-   "spread": "8\u201319"
+   "rank": 13,
+   "spread": "9\u201320"
   },
   {
    "id": "claude-opus-4-8",
@@ -257,8 +277,8 @@
    "price_out": 25.0,
    "blended": 15.0,
    "pangram": 100,
-   "rank": 13,
-   "spread": "11\u201321"
+   "rank": 14,
+   "spread": "12\u201323"
   },
   {
    "id": "gpt-5.6-luna",
@@ -277,8 +297,8 @@
    "price_out": 6.0,
    "blended": 3.5,
    "pangram": 100,
-   "rank": 14,
-   "spread": "9\u201322"
+   "rank": 15,
+   "spread": "10\u201323"
   },
   {
    "id": "gpt-5.6-sol",
@@ -297,8 +317,8 @@
    "price_out": 30.0,
    "blended": 17.5,
    "pangram": 100,
-   "rank": 15,
-   "spread": "9\u201322"
+   "rank": 16,
+   "spread": "10\u201324"
   },
   {
    "id": "gpt-6-astra-pro",
@@ -317,8 +337,8 @@
    "price_out": 50.0,
    "blended": 30.0,
    "pangram": null,
-   "rank": 16,
-   "spread": "9\u201323"
+   "rank": 17,
+   "spread": "10\u201325"
   },
   {
    "id": "gpt-6.1-sol-pro",
@@ -337,8 +357,8 @@
    "price_out": 10.0,
    "blended": 6.0,
    "pangram": null,
-   "rank": 17,
-   "spread": "10\u201321"
+   "rank": 18,
+   "spread": "11\u201322"
   },
   {
    "id": "minimax-m3.1-flash",
@@ -357,8 +377,8 @@
    "price_out": 0.6,
    "blended": 0.38,
    "pangram": null,
-   "rank": 18,
-   "spread": "9\u201325"
+   "rank": 19,
+   "spread": "10\u201329"
   },
   {
    "id": "qwen3.8-flash",
@@ -377,8 +397,8 @@
    "price_out": 0.47,
    "blended": 0.31,
    "pangram": null,
-   "rank": 19,
-   "spread": "10\u201326"
+   "rank": 20,
+   "spread": "11\u201330"
   },
   {
    "id": "glm-5.2",
@@ -397,8 +417,28 @@
    "price_out": 4.4,
    "blended": 2.9,
    "pangram": 100,
-   "rank": 20,
-   "spread": "12\u201325"
+   "rank": 21,
+   "spread": "13\u201329"
+  },
+  {
+   "id": "gpt-6.2-sol-pro",
+   "name": "GPT-6.2 Sol Pro",
+   "lab": "OpenAI",
+   "overall": 30.7,
+   "email": 31.9,
+   "social": 31.0,
+   "essay": 32.4,
+   "slack": 27.5,
+   "conciseness": 2.0,
+   "templating": 70.9,
+   "rhythm": 13.1,
+   "tells": 28.2,
+   "price_in": 2.0,
+   "price_out": 10.0,
+   "blended": 6.0,
+   "pangram": null,
+   "rank": 22,
+   "spread": "16\u201329"
   },
   {
    "id": "claude-sonnet-5",
@@ -417,8 +457,8 @@
    "price_out": 10.0,
    "blended": 6.0,
    "pangram": 100,
-   "rank": 21,
-   "spread": "14\u201325"
+   "rank": 23,
+   "spread": "15\u201328"
   },
   {
    "id": "gemini-4-carbon",
@@ -437,8 +477,28 @@
    "price_out": 10.0,
    "blended": 6.0,
    "pangram": null,
-   "rank": 22,
-   "spread": "16\u201330"
+   "rank": 24,
+   "spread": "17\u201334"
+  },
+  {
+   "id": "gpt-6.2-sol",
+   "name": "GPT-6.2 Sol",
+   "lab": "OpenAI",
+   "overall": 29.8,
+   "email": 32.1,
+   "social": 31.8,
+   "essay": 29.2,
+   "slack": 26.1,
+   "conciseness": 2.0,
+   "templating": 68.6,
+   "rhythm": 13.3,
+   "tells": 27.5,
+   "price_in": 2.0,
+   "price_out": 10.0,
+   "blended": 6.0,
+   "pangram": null,
+   "rank": 25,
+   "spread": "18\u201333"
   },
   {
    "id": "claude-fable-5.2",
@@ -457,8 +517,8 @@
    "price_out": 40.0,
    "blended": 24.0,
    "pangram": null,
-   "rank": 23,
-   "spread": "19\u201333"
+   "rank": 26,
+   "spread": "20\u201338"
   },
   {
    "id": "gemini-3.8-flash",
@@ -477,8 +537,8 @@
    "price_out": 3.75,
    "blended": 2.25,
    "pangram": null,
-   "rank": 24,
-   "spread": "21\u201337"
+   "rank": 27,
+   "spread": "23\u201344"
   },
   {
    "id": "qwen3.7-max",
@@ -497,8 +557,8 @@
    "price_out": 7.5,
    "blended": 5.0,
    "pangram": 100,
-   "rank": 25,
-   "spread": "22\u201339"
+   "rank": 28,
+   "spread": "24\u201345"
   },
   {
    "id": "gpt-6.1-terra",
@@ -517,8 +577,8 @@
    "price_out": 5.0,
    "blended": 3.0,
    "pangram": null,
-   "rank": 26,
-   "spread": "20\u201337"
+   "rank": 29,
+   "spread": "23\u201341"
   },
   {
    "id": "qwen3.8-max",
@@ -537,8 +597,28 @@
    "price_out": 6.0,
    "blended": 4.0,
    "pangram": null,
-   "rank": 27,
-   "spread": "21\u201338"
+   "rank": 30,
+   "spread": "23\u201344"
+  },
+  {
+   "id": "gemini-4-neon",
+   "name": "Gemini 4 Neon",
+   "lab": "Google",
+   "overall": 28.3,
+   "email": 30.8,
+   "social": 36.6,
+   "essay": 23.6,
+   "slack": 22.1,
+   "conciseness": 16.1,
+   "templating": 49.3,
+   "rhythm": 7.0,
+   "tells": 27.6,
+   "price_in": 3.0,
+   "price_out": 15.0,
+   "blended": 9.0,
+   "pangram": null,
+   "rank": 31,
+   "spread": "23\u201342"
   },
   {
    "id": "gpt-6-sol-pro",
@@ -557,8 +637,8 @@
    "price_out": 10.0,
    "blended": 6.0,
    "pangram": null,
-   "rank": 28,
-   "spread": "19\u201339"
+   "rank": 32,
+   "spread": "22\u201345"
   },
   {
    "id": "gemini-3.7-flash",
@@ -577,8 +657,8 @@
    "price_out": 3.75,
    "blended": 2.25,
    "pangram": null,
-   "rank": 29,
-   "spread": "23\u201341"
+   "rank": 33,
+   "spread": "26\u201347"
   },
   {
    "id": "gpt-6-sol",
@@ -597,8 +677,8 @@
    "price_out": 10.0,
    "blended": 6.0,
    "pangram": null,
-   "rank": 30,
-   "spread": "21\u201340"
+   "rank": 34,
+   "spread": "24\u201346"
   },
   {
    "id": "qwen3.8-max-prime",
@@ -617,8 +697,8 @@
    "price_out": 12.0,
    "blended": 8.0,
    "pangram": null,
-   "rank": 31,
-   "spread": "15\u201342"
+   "rank": 35,
+   "spread": "16\u201349"
   },
   {
    "id": "gemini-3.5-flash",
@@ -637,8 +717,8 @@
    "price_out": 9.0,
    "blended": 5.25,
    "pangram": 100,
-   "rank": 32,
-   "spread": "24\u201340"
+   "rank": 36,
+   "spread": "27\u201347"
   },
   {
    "id": "claude-haiku-5.5",
@@ -657,8 +737,28 @@
    "price_out": 0.5,
    "blended": 0.3,
    "pangram": null,
-   "rank": 33,
-   "spread": "25\u201344"
+   "rank": 37,
+   "spread": "28\u201351"
+  },
+  {
+   "id": "gpt-6.1-terra-pro",
+   "name": "GPT-6.1 Terra Pro",
+   "lab": "OpenAI",
+   "overall": 27.4,
+   "email": 31.8,
+   "social": 26.0,
+   "essay": 26.3,
+   "slack": 25.4,
+   "conciseness": 0.6,
+   "templating": 63.2,
+   "rhythm": 17.3,
+   "tells": 25.6,
+   "price_in": 1.0,
+   "price_out": 5.0,
+   "blended": 3.0,
+   "pangram": null,
+   "rank": 38,
+   "spread": "27\u201349"
   },
   {
    "id": "kimi-k3.1-pro",
@@ -677,8 +777,8 @@
    "price_out": 11.5,
    "blended": 6.9,
    "pangram": null,
-   "rank": 34,
-   "spread": "25\u201341"
+   "rank": 39,
+   "spread": "29\u201346"
   },
   {
    "id": "muse-spark-open",
@@ -697,8 +797,8 @@
    "price_out": 4.25,
    "blended": 2.75,
    "pangram": null,
-   "rank": 35,
-   "spread": "26\u201346"
+   "rank": 40,
+   "spread": "30\u201353"
   },
   {
    "id": "gpt-6-luna-pro",
@@ -717,8 +817,8 @@
    "price_out": 0.5,
    "blended": 0.3,
    "pangram": null,
-   "rank": 36,
-   "spread": "26\u201344"
+   "rank": 41,
+   "spread": "29\u201351"
   },
   {
    "id": "gpt-5.4-mini",
@@ -737,8 +837,8 @@
    "price_out": 4.5,
    "blended": 2.62,
    "pangram": 100,
-   "rank": 37,
-   "spread": "26\u201345"
+   "rank": 42,
+   "spread": "30\u201352"
   },
   {
    "id": "hy4",
@@ -757,8 +857,8 @@
    "price_out": 1.2505,
    "blended": 0.83,
    "pangram": null,
-   "rank": 38,
-   "spread": "22\u201345"
+   "rank": 43,
+   "spread": "24\u201352"
   },
   {
    "id": "kimi-k3",
@@ -777,8 +877,8 @@
    "price_out": 15.0,
    "blended": 9.0,
    "pangram": null,
-   "rank": 39,
-   "spread": "28\u201345"
+   "rank": 44,
+   "spread": "31\u201353"
   },
   {
    "id": "gemini-3.6-flash",
@@ -797,8 +897,8 @@
    "price_out": 7.5,
    "blended": 4.5,
    "pangram": null,
-   "rank": 40,
-   "spread": "31\u201347"
+   "rank": 45,
+   "spread": "36\u201355"
   },
   {
    "id": "grok-4.7",
@@ -817,8 +917,8 @@
    "price_out": 6.0,
    "blended": 4.0,
    "pangram": null,
-   "rank": 41,
-   "spread": "31\u201349"
+   "rank": 46,
+   "spread": "35\u201357"
   },
   {
    "id": "muse-wonder",
@@ -837,8 +937,48 @@
    "price_out": 20.0,
    "blended": 12.0,
    "pangram": null,
-   "rank": 42,
-   "spread": "33\u201351"
+   "rank": 47,
+   "spread": "37\u201359"
+  },
+  {
+   "id": "hy4-flash",
+   "name": "Hunyuan 4 Flash",
+   "lab": "Tencent",
+   "overall": 26.0,
+   "email": 25.6,
+   "social": 33.4,
+   "essay": 28.1,
+   "slack": 17.0,
+   "conciseness": 11.4,
+   "templating": 43.3,
+   "rhythm": 10.1,
+   "tells": 32.8,
+   "price_in": 0.035,
+   "price_out": 0.1405,
+   "blended": 0.09,
+   "pangram": null,
+   "rank": 48,
+   "spread": "34\u201357"
+  },
+  {
+   "id": "gpt-6.2-astra",
+   "name": "GPT-6.2 Astra",
+   "lab": "OpenAI",
+   "overall": 25.6,
+   "email": 29.2,
+   "social": 25.6,
+   "essay": 22.1,
+   "slack": 25.5,
+   "conciseness": 2.3,
+   "templating": 59.8,
+   "rhythm": 10.7,
+   "tells": 22.9,
+   "price_in": 8.0,
+   "price_out": 40.0,
+   "blended": 24.0,
+   "pangram": null,
+   "rank": 49,
+   "spread": "38\u201360"
   },
   {
    "id": "gpt-6-luna",
@@ -857,8 +997,28 @@
    "price_out": 0.5,
    "blended": 0.3,
    "pangram": null,
-   "rank": 43,
-   "spread": "33\u201352"
+   "rank": 50,
+   "spread": "38\u201361"
+  },
+  {
+   "id": "gpt-6.2-astra-pro",
+   "name": "GPT-6.2 Astra Pro",
+   "lab": "OpenAI",
+   "overall": 25.5,
+   "email": 29.7,
+   "social": 23.4,
+   "essay": 22.1,
+   "slack": 26.9,
+   "conciseness": 2.2,
+   "templating": 62.1,
+   "rhythm": 10.4,
+   "tells": 18.8,
+   "price_in": 8.0,
+   "price_out": 40.0,
+   "blended": 24.0,
+   "pangram": null,
+   "rank": 51,
+   "spread": "34\u201358"
   },
   {
    "id": "inkling-2-small",
@@ -877,8 +1037,8 @@
    "price_out": 1.0,
    "blended": 0.65,
    "pangram": null,
-   "rank": 44,
-   "spread": "32\u201353"
+   "rank": 52,
+   "spread": "36\u201361"
   },
   {
    "id": "nex-n2.6",
@@ -897,8 +1057,8 @@
    "price_out": 0.4,
    "blended": 0.26,
    "pangram": null,
-   "rank": 45,
-   "spread": "38\u201354"
+   "rank": 53,
+   "spread": "44\u201362"
   },
   {
    "id": "gemini-4-hydrogen",
@@ -917,8 +1077,8 @@
    "price_out": 7.5,
    "blended": 4.5,
    "pangram": null,
-   "rank": 46,
-   "spread": "39\u201353"
+   "rank": 54,
+   "spread": "45\u201361"
   },
   {
    "id": "claude-haiku-4-5",
@@ -937,8 +1097,8 @@
    "price_out": 5.0,
    "blended": 3.0,
    "pangram": 100,
-   "rank": 47,
-   "spread": "39\u201358"
+   "rank": 55,
+   "spread": "44\u201367"
   },
   {
    "id": "muse-spark-1.3",
@@ -957,8 +1117,8 @@
    "price_out": 4.25,
    "blended": 2.75,
    "pangram": null,
-   "rank": 48,
-   "spread": "43\u201357"
+   "rank": 56,
+   "spread": "50\u201366"
   },
   {
    "id": "gemini-3.1-pro-preview",
@@ -977,8 +1137,8 @@
    "price_out": 12.0,
    "blended": 7.0,
    "pangram": 100,
-   "rank": 49,
-   "spread": "43\u201358"
+   "rank": 57,
+   "spread": "50\u201367"
   },
   {
    "id": "glm-5.3",
@@ -997,8 +1157,8 @@
    "price_out": 4.4,
    "blended": 2.9,
    "pangram": null,
-   "rank": 50,
-   "spread": "43\u201359"
+   "rank": 58,
+   "spread": "49\u201369"
   },
   {
    "id": "hy4-preview",
@@ -1017,8 +1177,8 @@
    "price_out": 2.5,
    "blended": 1.67,
    "pangram": null,
-   "rank": 51,
-   "spread": "40\u201358"
+   "rank": 59,
+   "spread": "45\u201367"
   },
   {
    "id": "grok-4.5",
@@ -1037,8 +1197,8 @@
    "price_out": 6.0,
    "blended": 4.0,
    "pangram": 100,
-   "rank": 52,
-   "spread": "46\u201361"
+   "rank": 60,
+   "spread": "54\u201371"
   },
   {
    "id": "deepseek-v4-pro",
@@ -1057,8 +1217,28 @@
    "price_out": 3.48,
    "blended": 2.61,
    "pangram": 100,
-   "rank": 53,
-   "spread": "23\u201368"
+   "rank": 61,
+   "spread": "25\u201379"
+  },
+  {
+   "id": "solar-pro-4",
+   "name": "Solar Pro 4",
+   "lab": "Upstage",
+   "overall": 23.8,
+   "email": 27.1,
+   "social": 33.4,
+   "essay": 18.3,
+   "slack": 16.3,
+   "conciseness": 19.4,
+   "templating": 22.7,
+   "rhythm": 7.6,
+   "tells": 45.6,
+   "price_in": 0.09,
+   "price_out": 0.36,
+   "blended": 0.22,
+   "pangram": null,
+   "rank": 62,
+   "spread": "53\u201373"
   },
   {
    "id": "qwen3.7-flash",
@@ -1077,8 +1257,8 @@
    "price_out": 0.13,
    "blended": 0.08,
    "pangram": null,
-   "rank": 54,
-   "spread": "47\u201363"
+   "rank": 63,
+   "spread": "56\u201374"
   },
   {
    "id": "deepseek-v4.1-flash-1017",
@@ -1097,8 +1277,8 @@
    "price_out": 1.2,
    "blended": 0.75,
    "pangram": null,
-   "rank": 55,
-   "spread": "47\u201361"
+   "rank": 64,
+   "spread": "55\u201371"
   },
   {
    "id": "glm-5.3-prime",
@@ -1117,8 +1297,8 @@
    "price_out": 8.8,
    "blended": 5.8,
    "pangram": null,
-   "rank": 56,
-   "spread": "47\u201363"
+   "rank": 65,
+   "spread": "55\u201373"
   },
   {
    "id": "grok-4.6",
@@ -1137,8 +1317,8 @@
    "price_out": 6.0,
    "blended": 4.0,
    "pangram": null,
-   "rank": 57,
-   "spread": "46\u201363"
+   "rank": 66,
+   "spread": "54\u201373"
   },
   {
    "id": "minimax-m3",
@@ -1157,8 +1337,8 @@
    "price_out": 1.2,
    "blended": 0.75,
    "pangram": 100,
-   "rank": 58,
-   "spread": "51\u201363"
+   "rank": 67,
+   "spread": "59\u201374"
   },
   {
    "id": "muse-ember",
@@ -1177,8 +1357,8 @@
    "price_out": 0.5,
    "blended": 0.3,
    "pangram": null,
-   "rank": 59,
-   "spread": "47\u201363"
+   "rank": 68,
+   "spread": "55\u201374"
   },
   {
    "id": "muse-spark-1.1",
@@ -1197,8 +1377,28 @@
    "price_out": 4.25,
    "blended": 2.75,
    "pangram": 100,
-   "rank": 60,
-   "spread": "47\u201363"
+   "rank": 69,
+   "spread": "55\u201374"
+  },
+  {
+   "id": "inkling",
+   "name": "Inkling",
+   "lab": "Thinking Machines",
+   "overall": 22.4,
+   "email": 25.7,
+   "social": 25.2,
+   "essay": 20.1,
+   "slack": 18.7,
+   "conciseness": 6.8,
+   "templating": 35.7,
+   "rhythm": 11.3,
+   "tells": 39.5,
+   "price_in": 1.0,
+   "price_out": 4.05,
+   "blended": 2.52,
+   "pangram": null,
+   "rank": 70,
+   "spread": "61\u201375"
   },
   {
    "id": "deepseek-v4.1-flash",
@@ -1217,8 +1417,8 @@
    "price_out": 0.6,
    "blended": 0.38,
    "pangram": null,
-   "rank": 61,
-   "spread": "52\u201364"
+   "rank": 71,
+   "spread": "60\u201374"
   },
   {
    "id": "particle-1",
@@ -1237,8 +1437,8 @@
    "price_out": 0.5,
    "blended": 0.28,
    "pangram": null,
-   "rank": 62,
-   "spread": "55\u201365"
+   "rank": 72,
+   "spread": "63\u201375"
   },
   {
    "id": "mercury-3",
@@ -1257,8 +1457,28 @@
    "price_out": 0.35,
    "blended": 0.22,
    "pangram": null,
-   "rank": 63,
-   "spread": "56\u201365"
+   "rank": 73,
+   "spread": "65\u201375"
+  },
+  {
+   "id": "solar-mini-4.5",
+   "name": "Solar Mini 4.5",
+   "lab": "Upstage",
+   "overall": 21.2,
+   "email": 31.0,
+   "social": 22.7,
+   "essay": 16.2,
+   "slack": 15.1,
+   "conciseness": 17.2,
+   "templating": 25.1,
+   "rhythm": 5.8,
+   "tells": 34.7,
+   "price_in": 0.01,
+   "price_out": 0.04,
+   "blended": 0.03,
+   "pangram": null,
+   "rank": 74,
+   "spread": "66\u201377"
   },
   {
    "id": "kimi-k2p6",
@@ -1277,8 +1497,8 @@
    "price_out": 4.0,
    "blended": 2.48,
    "pangram": 100,
-   "rank": 64,
-   "spread": "58\u201367"
+   "rank": 75,
+   "spread": "67\u201378"
   },
   {
    "id": "mercury-2.5",
@@ -1297,8 +1517,8 @@
    "price_out": 0.15,
    "blended": 0.1,
    "pangram": null,
-   "rank": 65,
-   "spread": "59\u201366"
+   "rank": 76,
+   "spread": "69\u201377"
   },
   {
    "id": "deepseek-v4-pro-0813",
@@ -1317,8 +1537,8 @@
    "price_out": 1.74,
    "blended": 1.16,
    "pangram": null,
-   "rank": 66,
-   "spread": "64\u201368"
+   "rank": 77,
+   "spread": "74\u201379"
   },
   {
    "id": "inkling-small",
@@ -1337,8 +1557,8 @@
    "price_out": 1.2,
    "blended": 0.82,
    "pangram": null,
-   "rank": 67,
-   "spread": "64\u201368"
+   "rank": 78,
+   "spread": "75\u201379"
   },
   {
    "id": "mistral-large-4",
@@ -1357,8 +1577,8 @@
    "price_out": 4.18,
    "blended": 2.77,
    "pangram": null,
-   "rank": 68,
-   "spread": "66\u201369"
+   "rank": 79,
+   "spread": "77\u201381"
   },
   {
    "id": "nemotron-3.5-lightning",
@@ -1377,8 +1597,28 @@
    "price_out": 0.2,
    "blended": 0.14,
    "pangram": null,
-   "rank": 69,
-   "spread": "67\u201370"
+   "rank": 80,
+   "spread": "78\u201383"
+  },
+  {
+   "id": "inkling-2-mini",
+   "name": "Inkling 2 Mini",
+   "lab": "Thinking Machines",
+   "overall": 16.9,
+   "email": 20.7,
+   "social": 17.9,
+   "essay": 16.4,
+   "slack": 12.6,
+   "conciseness": 10.5,
+   "templating": 22.4,
+   "rhythm": 4.8,
+   "tells": 28.7,
+   "price_in": 0.06,
+   "price_out": 0.24,
+   "blended": 0.15,
+   "pangram": null,
+   "rank": 81,
+   "spread": "79\u201383"
   },
   {
    "id": "motif-3",
@@ -1397,14 +1637,35 @@
    "price_out": 1.2,
    "blended": 0.75,
    "pangram": null,
-   "rank": 70,
-   "spread": "69\u201370"
+   "rank": 82,
+   "spread": "80\u201383"
+  },
+  {
+   "id": "echo",
+   "name": "Echo",
+   "lab": "Slashy (ours)",
+   "overall": 16.4,
+   "email": 20.0,
+   "social": 12.2,
+   "essay": 14.5,
+   "slack": 18.9,
+   "conciseness": 0.3,
+   "templating": 31.5,
+   "rhythm": 20.0,
+   "tells": 23.5,
+   "price_in": 1.0,
+   "price_out": 2.5,
+   "blended": 1.75,
+   "pangram": null,
+   "rank": 83,
+   "spread": "80\u201383"
   }
  ],
  "tie_groups": [
   [
    "mistral-large",
    "seed-2.1-turbo",
+   "mimo-v2.6-flash",
    "claude-sonnet-5.5",
    "qwen4-max",
    "claude-opus-5.5",
@@ -1427,21 +1688,25 @@
    "gpt-6.1-sol-pro",
    "qwen3.8-flash",
    "glm-5.2",
+   "gpt-6.2-sol-pro",
    "claude-sonnet-5",
    "gemini-4-carbon",
+   "gpt-6.2-sol",
    "claude-fable-5.2",
    "gemini-3.8-flash",
    "gpt-6.1-terra",
    "qwen3.8-max",
+   "gemini-4-neon",
    "gpt-6-sol-pro",
-   "gpt-6-sol",
    "qwen3.8-max-prime"
   ],
   [
    "qwen3.7-max",
    "gemini-3.7-flash",
+   "gpt-6-sol",
    "gemini-3.5-flash",
    "claude-haiku-5.5",
+   "gpt-6.1-terra-pro",
    "kimi-k3.1-pro",
    "muse-spark-open",
    "gpt-6-luna-pro",
@@ -1451,19 +1716,23 @@
    "gemini-3.6-flash",
    "grok-4.7",
    "muse-wonder",
+   "hy4-flash",
+   "gpt-6.2-astra",
    "gpt-6-luna",
+   "gpt-6.2-astra-pro",
    "inkling-2-small",
    "nex-n2.6",
    "gemini-4-hydrogen",
    "claude-haiku-4-5",
+   "hy4-preview",
    "deepseek-v4-pro"
   ],
   [
    "muse-spark-1.3",
    "gemini-3.1-pro-preview",
    "glm-5.3",
-   "hy4-preview",
    "grok-4.5",
+   "solar-pro-4",
    "qwen3.7-flash",
    "deepseek-v4.1-flash-1017",
    "glm-5.3-prime",
@@ -1471,9 +1740,11 @@
    "minimax-m3",
    "muse-ember",
    "muse-spark-1.1",
+   "inkling",
    "deepseek-v4.1-flash",
    "particle-1",
-   "mercury-3"
+   "mercury-3",
+   "solar-mini-4.5"
   ],
   [
    "kimi-k2p6",
@@ -1482,11 +1753,16 @@
    "inkling-small",
    "mistral-large-4",
    "nemotron-3.5-lightning"
+  ],
+  [
+   "inkling-2-mini",
+   "motif-3",
+   "echo"
   ]
  ],
  "meta": {
-  "n_models": 70,
-  "n_outputs": 77943,
+  "n_models": 83,
+  "n_outputs": 92475,
   "scenarios": 112,
   "domains": [
    "email",
@@ -1500,7 +1776,7 @@
    "rhythm": 0.2,
    "tells": 0.15
   },
-  "run_id": "full-merged-v6",
-  "pangram_note": "18 of 70 models carry a pangram.com (v3.3.2) browser score; every scored one = 100% AI, High confidence. Models added after that pass show null and have NOT been run through the detector."
+  "run_id": "full-merged-v7",
+  "pangram_note": "18 of 83 models carry a pangram.com (v3.3.2) browser score; every scored one = 100% AI, High confidence. Models added after that pass show null and have NOT been run through the detector."
  }
 }

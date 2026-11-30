@@ -104,6 +104,20 @@ META = {
     "particle-1":              ("Particle 1", "Particle"),
     "nex-n2.6":                ("Nex N2.6", "Nex AGI"),
     "motif-3":                 ("Motif 3", "Motif"),
+    "gpt-6.2-sol": ("GPT-6.2 Sol", "OpenAI"),
+    "gpt-6.2-sol-pro": ("GPT-6.2 Sol Pro", "OpenAI"),
+    "gpt-6.2-astra": ("GPT-6.2 Astra", "OpenAI"),
+    "gpt-6.2-astra-pro": ("GPT-6.2 Astra Pro", "OpenAI"),
+    "gpt-6.1-terra-pro": ("GPT-6.1 Terra Pro", "OpenAI"),
+    "gemini-4-neon": ("Gemini 4 Neon", "Google"),
+    "inkling-2-mini": ("Inkling 2 Mini", "Thinking Machines"),
+    "hy4-flash": ("Hunyuan 4 Flash", "Tencent"),
+    "mimo-v2.6-flash": ("MiMo V2.6 Flash", "Xiaomi"),
+    "solar-pro-4": ("Solar Pro 4", "Upstage"),
+    "solar-mini-4.5": ("Solar Mini 4.5", "Upstage"),
+    "inkling": ("Inkling", "Thinking Machines"),
+    "echo": ("Echo", "Slashy (ours)"),
+    "ink": ("Ink", "Egoist Machines"),
 }
 
 # Pangram scores were produced by hand in the pangram.com browser (v3.3.2), and

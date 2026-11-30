@@ -86,6 +86,21 @@ COST_PER_GEN = {
     "particle-1": 0.0005,
     "nex-n2.6": 0.0007,
     "motif-3": 0.0015,
+    # 2026-11-29 additions: 1.5x the measured 4-domain smoke test, rounded up.
+    "gpt-6.2-sol": 0.0036,
+    "gpt-6.2-sol-pro": 0.0142,
+    "gpt-6.2-astra": 0.0136,
+    "gpt-6.2-astra-pro": 0.0560,
+    "gpt-6.1-terra-pro": 0.0085,
+    "gemini-4-neon": 0.0340,
+    "inkling-2-mini": 0.0011,
+    "hy4-flash": 0.0004,
+    "mimo-v2.6-flash": 0.0006,
+    "solar-pro-4": 0.0002,
+    "solar-mini-4.5": 0.0001,
+    "inkling": 0.0060,  # 1.5x measured probe
+    "echo": 0.0030,
+    "ink": 0.0001,  # free benchmark key from Egoist
 }
 DEFAULT_COST_PER_GEN = 0.0100  # conservative for an unmeasured model
 

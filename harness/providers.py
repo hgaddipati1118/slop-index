@@ -120,12 +120,36 @@ MODELS = {
     "particle-1":               "openrouter/particle-ai/particle-1",
     "nex-n2.6":                 "openrouter/nex-agi/nex-n2.6",
     "motif-3":                  "openrouter/motif-technologies/motif-3",
+    # Roster refresh 2026-11-29 (fourth batch), all via OpenRouter.
+    "gpt-6.2-sol": "openrouter/openai/gpt-6.2-sol",
+    "gpt-6.2-sol-pro": "openrouter/openai/gpt-6.2-sol-pro",
+    "gpt-6.2-astra": "openrouter/openai/gpt-6.2-astra",
+    "gpt-6.2-astra-pro": "openrouter/openai/gpt-6.2-astra-pro",
+    "gpt-6.1-terra-pro": "openrouter/openai/gpt-6.1-terra-pro",
+    "gemini-4-neon": "openrouter/google/gemini-4-neon",
+    "inkling-2-mini": "openrouter/thinkingmachines/inkling-2-mini",
+    "hy4-flash": "openrouter/tencent/hy4-flash",
+    "mimo-v2.6-flash": "openrouter/xiaomi/mimo-v2.6-flash-mopd",
+    "solar-pro-4": "openrouter/upstage/solar-pro-4-contributor",
+    "solar-mini-4.5": "openrouter/upstage/solar-mini-4-5",
+    "inkling": "openrouter/thinkingmachines/inkling",  # 2026-07-17 flagship, never added before
+    # Slashy's own writing model (disclosed on the site). Public OpenAI-compatible API, personal key
+    # from labs.slashy.com/keys in SLASHY_API_KEY. Server-side default sampler (temp 1.0, min_p 0.1).
+    "echo": "openai/echo",
+    # Egoist Machines' Ink, called through its prompt-writing endpoint (POST /api/v1/writes) like any
+    # other model. Writes take only a `prompt` (no system role), so the scaffold is prepended to the brief.
+    # Key in INK_API_KEY (issued to Slashy by Egoist for this benchmark; words are not billed to us).
+    "ink": "ink/writes",
 }
 
 # Per-alias extra kwargs for models on custom (non-standard) endpoints. The key
 # is read from the environment at call time, NEVER hardcoded here (this file is
 # committed). Set META_SPARK_API_KEY in the shell before running.
 EXTRA = {
+    "echo": lambda: {
+        "api_base": "https://api.slashy.com/v1",
+        "api_key": os.environ["SLASHY_API_KEY"],
+    },
     "muse-spark-1.1": lambda: {
         "api_base": "https://api.meta.ai/v1",
         "api_key": os.environ.get("META_SPARK_API_KEY", ""),
@@ -221,6 +245,20 @@ PRICES = {
     "particle-1":              (0.06, 0.50),
     "nex-n2.6":                (0.12, 0.40),
     "motif-3":                 (0.30, 1.20),
+    # 2026-11-29 additions, prices off openrouter.ai/api/v1/models:
+    "gpt-6.2-sol": (2.0, 10.0),
+    "gpt-6.2-sol-pro": (2.0, 10.0),
+    "gpt-6.2-astra": (8.0, 40.0),
+    "gpt-6.2-astra-pro": (8.0, 40.0),
+    "gpt-6.1-terra-pro": (1.0, 5.0),
+    "gemini-4-neon": (3.0, 15.0),
+    "inkling-2-mini": (0.06, 0.24),
+    "hy4-flash": (0.035, 0.1405),
+    "mimo-v2.6-flash": (0.5, 1.0),
+    "solar-pro-4": (0.09, 0.36),
+    "solar-mini-4.5": (0.01, 0.04),
+    "inkling": (1.00, 4.05),
+    "echo": (1.00, 2.50),  # labs.slashy.com list price
 }
 
 
@@ -234,6 +272,52 @@ def _manual_cost(alias, prompt_tokens, completion_tokens):
     return (prompt_tokens * in_price + completion_tokens * out_price) / 1_000_000
 
 
+INK_BASE = "https://ink.ego.ist"
+
+
+def _ink_generate(system, user):
+    """Ink's async writes API: POST, then poll the Location URL until a terminal status."""
+    import json, uuid, urllib.request, urllib.error
+    key = os.environ["INK_API_KEY"]
+    hdr = {"Authorization": f"Bearer {key}", "Content-Type": "application/json"}
+
+    def req(method, url, body=None, extra=None):
+        r = urllib.request.Request(url, method=method, headers={**hdr, **(extra or {})},
+                                   data=json.dumps(body).encode() if body is not None else None)
+        for attempt in range(6):
+            try:
+                with urllib.request.urlopen(r, timeout=TIMEOUT) as resp:
+                    return resp.status, dict(resp.headers), json.loads(resp.read() or b"{}")
+            except urllib.error.HTTPError as e:
+                if e.code == 429 or e.code >= 500:
+                    time.sleep(float(e.headers.get("Retry-After") or 2 ** attempt))
+                    continue
+                raise RuntimeError(f"ink HTTP {e.code}: {e.read()[:300]!r}")
+        raise RuntimeError("ink: retries exhausted")
+
+    t0 = time.time()
+    status, headers, job = req("POST", INK_BASE + "/api/v1/writes",
+                               {"prompt": f"{system}\n\n{user}"}, {"Idempotency-Key": str(uuid.uuid4())})
+    loc = headers.get("Location") or headers.get("location") or f"/api/v1/writes/{job.get('id')}"
+    url = loc if loc.startswith("http") else INK_BASE + loc
+    deadline = t0 + 15 * 60
+    while job.get("status") in (None, "queued", "rewriting", "writing", "validating", "starting"):
+        if time.time() > deadline:
+            raise RuntimeError("ink job timed out")
+        time.sleep(2 if job.get("status") in (None, "queued", "starting") else 1)
+        _, _, job = req("GET", url)
+    if job.get("status") not in ("completed", "completed_with_warnings", "needs_review"):
+        raise RuntimeError(f"ink job {job.get('status')}: {job.get('error')}")
+    usage = {
+        "prompt_tokens": None, "completion_tokens": None, "reasoning_tokens": None,
+        "cost_usd": 0.0, "cost_estimated": True, "model_id": MODELS["ink"],
+        "latency_s": round(time.time() - t0, 3), "retried_8k": False,
+        "ink_status": job.get("status"), "charged_words": job.get("charged_words"),
+        "input_words": job.get("input_words"),
+    }
+    return (job.get("output") or "").strip(), usage
+
+
 def generate(alias, system, user, max_tokens=4000):
     """Call `alias` via LiteLLM. Returns (text, usage_dict) where usage_dict has:
     prompt_tokens, completion_tokens, reasoning_tokens (None if not reported),
@@ -241,6 +325,8 @@ def generate(alias, system, user, max_tokens=4000):
     cost_usd came from the manual PRICES fallback rather than LiteLLM's own
     price map), model_id, latency_s, retried_8k (bool).
     """
+    if alias == "ink":
+        return _ink_generate(system, user)
     model_id = MODELS[alias]
     messages = [
         {"role": "system", "content": system},
