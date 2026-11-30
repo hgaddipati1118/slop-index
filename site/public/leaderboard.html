@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The Leaderboard · The Slop Index</title>
-<meta name="description" content="Live ranking of 87 frontier LLMs by Slop Score: how much each writes like a chatbot, not a person. #1 is the sloppiest. Blends a live human vote with four mechanical axes.">
+<meta name="description" content="Live ranking of 87 frontier LLMs by Slop Score: how much each writes like a chatbot, not a person. #1 writes the least slop. Blends a live human vote with four mechanical axes.">
 <meta property="og:title" content="The Slop Index · Leaderboard">
 <meta property="og:description" content="87 frontier models ranked by how much they write like AI slop, by machine and by blind human vote.">
 <meta property="og:type" content="website">
@@ -53,7 +53,7 @@
   .tabnote{text-align:center;font-family:var(--mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;
     color:var(--muted);margin:10px auto 0;max-width:640px;line-height:1.8}
   .tabnote b{color:var(--blue);font-weight:400}
-  .legend .ramp{height:9px;width:150px;border-radius:5px;background:linear-gradient(90deg,#4457C4,#8a94b8,#cdccd2)}
+  .legend .ramp{height:9px;width:150px;border-radius:5px;background:linear-gradient(90deg,#cdccd2,#8a94b8,#4457C4)}
 
   /* table */
   .twrap{overflow-x:auto;border:1px solid var(--line);border-radius:16px;background:var(--card)}
@@ -137,7 +137,7 @@
     <h1>Every model, ranked</h1>
     <p class="thesis">87 frontier models scored by <b>Slop Score</b>, how much each writes like a chatbot and not a
       person. It blends the live arena vote (40%) with four mechanical axes against pre-AI writing. Higher is worse,
-      and #1 is the sloppiest model on the board.</p>
+      and #1 is the model that writes the least slop.</p>
     <span class="livepill"><span class="dot"></span><span id="votecount">loading the crowd vote…</span></span>
   </div>
 </header>
@@ -147,13 +147,13 @@
 <section>
   <div class="wrap">
     <div class="sec-eyebrow">The board</div>
-    <h2 class="sec-h">Who writes the most slop?</h2>
-    <p class="sec-sub" style="margin-bottom:22px">Slop Score, 0–100, sloppiest first. Switch domains to see who slips where -
+    <h2 class="sec-h">Who writes the least slop?</h2>
+    <p class="sec-sub" style="margin-bottom:22px">Slop Score, 0–100, cleanest first (lower is better). Switch domains to see who slips where -
       the model that writes clean email is not always the one that writes clean essays. Every board blends the same way:
       40% the arena votes cast on that domain&rsquo;s pairs, 60% the machine measurement against the pre-AI baseline.</p>
     <div class="tabs" id="tabs"></div>
     <div class="chart" id="chart"></div>
-    <div class="legend"><span>more slop</span><span class="ramp"></span><span>more human</span></div>
+    <div class="legend"><span>more human</span><span class="ramp"></span><span>more slop</span></div>
     <div class="tabnote" id="tabnote"></div>
     <p class="sec-sub" style="margin-top:14px;font-size:13px"><b>Disclosure:</b> The Slop Index is run by Slashy, and <b>Echo</b> is Slashy&rsquo;s own writing model. It runs through the same prompts, scoring and blind arena as every other model, through its public API at list price, with no prompt changes. <a href="/methodology#echo">How we handle it</a>.</p>
   </div>
@@ -165,7 +165,7 @@
   <div class="wrap">
     <div class="sec-eyebrow">Full table</div>
     <h2 class="sec-h">Every model, every axis</h2>
-    <p class="sec-sub" style="margin-bottom:22px">Ranked by Slop Score, sloppiest first. Every axis runs the same
+    <p class="sec-sub" style="margin-bottom:22px">Ranked by Slop Score, cleanest first. Every axis runs the same
       direction on a 0–100 scale where 100 = sloppiest on the board, so you can see exactly where a model loses it.
       Toward the middle the scores run close.</p>
     <div class="twrap">
@@ -319,7 +319,7 @@ function computeScores(crowd){
     });
   });
 
-  // DISPLAY ORIENTATION: the whole page presents SLOP, sloppiest first (#1 = sloppiest).
+  // DISPLAY ORIENTATION: values are SLOP (higher = sloppier); ranking is cleanest first (#1 = least slop, since 2026-11-30).
   // The h* values above stay human-oriented because that is what the arena Elo and the
   // 40/60 blend are naturally expressed in; this is the single place they are turned back
   // into slop. Every renderer below reads the s* fields and NOTHING reads h* directly.
@@ -340,8 +340,8 @@ function renderBand(crowd){
   const flagged=crow.length?nameOf(crow[crow.length-1].model):'-';
   const total=(crowd&&crowd.totalVotes)||0;
   $('band').innerHTML=[
-    ['hot','Most AI slop',sloppiest.name,`Slop Score ${r0(sloppiest.slop)} · ${sloppiest.lab}`],
     ['top','Least AI slop',cleanest.name,`Slop Score ${r0(cleanest.slop)} · ${cleanest.lab}`],
+    ['hot','Most AI slop',sloppiest.name,`Slop Score ${r0(sloppiest.slop)} · ${sloppiest.lab}`],
     ['live','Crowd flags most',flagged,`from ${total.toLocaleString()} human vote${total===1?'':'s'}`]
   ].map(([c,k,v,d])=>`<div class="scard ${c}"><div class="k">${k}</div><div class="v">${v}</div><div class="d">${d}</div></div>`).join('');
 }
@@ -356,7 +356,7 @@ function renderTabs(){
 
 function renderChart(){
   const key=dom==='overall'?'slop':('s_'+dom);
-  const rows=[...shown()].filter(r=>r[key]!=null).sort((a,b)=>b[key]-a[key]);
+  const rows=[...shown()].filter(r=>r[key]!=null).sort((a,b)=>a[key]-b[key]);
   $('chart').innerHTML=rows.map((r,n)=>{
     const v=r[key], t=(100-v)/100, h=Math.round(60+(v/100)*285);
     return `<div class="col${n===0?' top':''}">
@@ -374,7 +374,7 @@ function renderChart(){
 }
 
 function renderTable(){
-  const rows=[...shown()].sort((a,b)=>b.slop-a.slop);
+  const rows=[...shown()].sort((a,b)=>a.slop-b.slop);
   $('tbody').innerHTML=rows.map((r,n)=>`<tr>
       <td class="rank l">${n+1}</td>
       <td class="l"><span class="mlogo">${logo(r.lab)}</span><span class="mname">${r.name}</span><span class="lab">${r.lab}${r.superseded_by?' · replaced by '+nameOf(r.superseded_by):''}</span></td>
@@ -427,10 +427,9 @@ function renderCrowdChart(crowd){
     $('crowdMeta').innerHTML=''; return;
   }
   const elos=rows.map(r=>+r.elo), mn=Math.min(...elos), mx=Math.max(...elos), span=Math.max(1,mx-mn);
-  // The API sorts by Elo descending (most human first). The page reads sloppiest first, so
-  // reverse it: #1 here is the model the crowd flagged most. The Elo number itself stays raw
-  // and keeps its native direction (a rating, where lower = lost more often).
-  rows=[...rows].reverse().filter(r=>SHOWALL||!(byId[r.model]||{}).superseded_by);
+  // The API sorts by Elo descending (most human first) = cleanest first, the board's order:
+  // #1 here is the model the crowd flagged least. Elo keeps its native direction.
+  rows=[...rows].filter(r=>SHOWALL||!(byId[r.model]||{}).superseded_by);
   el.innerHTML=rows.map((r,n)=>{
     const hNorm=(+r.elo-mn)/span, slopNorm=1-hNorm, h=Math.round(96+slopNorm*250);
     return `<div class="col${n===0?' top':''}">

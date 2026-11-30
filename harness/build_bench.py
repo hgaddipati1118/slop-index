@@ -2,8 +2,8 @@
 reproducible instead of hand-assembled.
 
 Emits, per model: the four domain Slop Scores, `overall` (their unweighted
-mean), the four axis means across domains, `rank` (1 = SLOPPIEST, matching
-SPEC.md), the bootstrap rank `spread`, prices, and the Pangram result.
+mean), the four axis means across domains, `rank` (1 = CLEANEST, i.e. lowest
+Slop Score; flipped from sloppiest-first on 2026-11-30), the bootstrap rank `spread`, prices, and the Pangram result.
 
 DIRECTION: every number written here is a SLOP measure, higher = sloppier.
 The site flips it for display (see leaderboard.html computeScores). Do not
@@ -198,7 +198,7 @@ def main():
         rec["superseded_by"] = SUPERSEDED.get(m)   # hidden by default + out of arena matchups
         out.append(rec)
 
-    out.sort(key=lambda r: -(r["overall"] or 0))   # rank 1 = SLOPPIEST
+    out.sort(key=lambda r: (r["overall"] is None, r["overall"] or 0))   # rank 1 = CLEANEST (lowest Slop Score)
     for i, r in enumerate(out, 1):
         r["rank"] = i
         lohi = spreads.get(r["id"])
@@ -277,7 +277,7 @@ def compute_spreads(rows, models, baselines, rs_mod):
                     dvals.append(sc)
             overall[m] = st.mean(dvals) if dvals else None
         ranked = sorted([m for m in models if overall[m] is not None],
-                        key=lambda m: -overall[m])
+                        key=lambda m: overall[m])   # rank 1 = cleanest, same as the board
         return {m: i + 1 for i, m in enumerate(ranked)}
 
     rnd = random.Random(42)   # same seed as rank_spread.py, so results match

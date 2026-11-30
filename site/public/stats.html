@@ -106,7 +106,7 @@
       <div class="feed" id="feed"><div class="frow"><span class="lose">waiting for votes…</span></div></div>
     </div>
     <div class="panel">
-      <h2>Standings <span style="font-weight:400;opacity:.6">&middot; #1 = sloppiest (most flagged)</span></h2>
+      <h2>Standings <span style="font-weight:400;opacity:.6">&middot; #1 = least slop (least flagged)</span></h2>
       <table><tbody id="board"><tr><td class="lose">loading…</td></tr></tbody></table>
     </div>
   </div>
@@ -161,8 +161,8 @@ async function tick(){
   $('ties').textContent=d.ties.toLocaleString();
   $('hour').textContent=(d.lastHour!=null?d.lastHour:'–');
   renderFeed(d.recent||[]);
-  // API sorts Elo descending (most human first); the site reads sloppiest first, so reverse it.
-  $('board').innerHTML=[...(d.models||[])].reverse().map((r,n)=>
+  // API sorts Elo descending (most human first) = the site's cleanest-first order.
+  $('board').innerHTML=[...(d.models||[])].map((r,n)=>
     `<tr><td class="rank">${n+1}</td><td>${nm(r.model)}</td><td class="n">${r.elo}</td><td class="n">${r.games}</td></tr>`).join('')
     || '<tr><td class="lose">no votes yet</td></tr>';
   const rj=d.rejected||{};

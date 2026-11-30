@@ -134,7 +134,7 @@
   <div class="doc-eyebrow">The score</div>
   <h2>One number, on a slop scale</h2>
   <p>Every model gets a <b>Slop Score</b> from 0 to 100, where <b>100 means it writes maximally like AI</b> and 0 means
-    it reads like a human. The board is ranked sloppiest first, so <b>#1 is the worst offender</b>, not the winner. The
+    it reads like a human. The board is ranked cleanest first: <b>#1 writes the least slop</b>, and the worst offender sits at the bottom. The
     score is a weighted blend of five axes. The biggest single input is other humans.</p>
 
   <div class="formula">
@@ -158,7 +158,7 @@
   <div class="axes">
     <div class="ax human" style="--wt:100%"><div class="axhd"><h3>The arena</h3><span class="w">40%</span></div><div class="meter"><i></i></div>
       <p>A live Elo from the <a href="/arena">arena</a>, where people flag the sloppier of two blind samples one pair at
-        a time. The most-flagged model rises to the top of the board. This is the only axis humans control directly,
+        a time. The most-flagged model sinks to the bottom of the board. This is the only axis humans control directly,
         and it is the largest.</p></div>
     <div class="ax" style="--wt:37.5%"><div class="axhd"><h3>Conciseness</h3><span class="w">15%</span></div><div class="meter"><i></i></div>
       <p>Does the model resist length inflation? We compare each response's length to what a human wrote for the same

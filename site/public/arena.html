@@ -152,8 +152,8 @@
   <div id="cfslot" style="display:flex;justify-content:center;margin-top:14px"></div>
 
   <div class="lb">
-    <h2>Which model writes the most slop?</h2>
-    <div class="sub" id="lbsub">crowd-voted &middot; #1 = sloppiest &middot; the more a model gets flagged, the higher it climbs</div>
+    <h2>Which model writes the least slop?</h2>
+    <div class="sub" id="lbsub">crowd-voted &middot; #1 = least flagged &middot; the more a model gets flagged, the further it falls</div>
     <div class="lbtabs">
       <button class="lbtab on" id="tabChart">Chart</button>
       <button class="lbtab" id="tabTable">Table</button>
@@ -407,7 +407,7 @@ const LABS={'claude-sonnet-5':'Anthropic','claude-opus-4-8':'Anthropic','claude-
 const CODE={'Anthropic':'A','OpenAI':'O','Google':'G','xAI':'X','Moonshot':'K','DeepSeek':'DS',
   'Zhipu':'Z','Alibaba':'Q','MiniMax':'MM','Mistral':'ML','Meta':'M','Tencent':'TC','Thinking Machines':'TM','ByteDance':'BD','Inception':'IN','Nvidia':'NV','Particle':'PA','Nex AGI':'NX','Motif':'MT'};
 let LOGOS={};
-const logo=m=>LOGOS[LABS[m]]||`<span class="mono">${CODE[LABS[m]]||'?'}</span>`;
+const logo=m=>LOGOS[LABS[m]]||`<span class="mono">${CODE[LABS[m]]||(LABS[m]||'?')[0]}</span>`;
 
 // shared cobalt->grey ramp (matches the home + leaderboard boards)
 function tone(t){const s=[[68,87,196],[126,138,190],[178,182,198],[205,207,214]];
@@ -418,10 +418,10 @@ function renderChart(rows){
   if(!rows.length){el.innerHTML='<div class="lbempty">be the first to flag some slop</div>';return;}
   const elos=rows.map(r=>+r.elo), mn=Math.min(...elos), mx=Math.max(...elos), span=Math.max(1,mx-mn);
   el.innerHTML=rows.map((r,n)=>{
-    // rows arrive already reversed to sloppiest-first, so the tallest bar is the LOWEST Elo
+    // rows arrive cleanest first (highest Elo); bar height still tracks slop, so the tallest bar is the LOWEST Elo
     const h=Math.round(96+(1-(+r.elo-mn)/span)*250);
     return `<div class="lbcol${n===0?' top':''}"><div class="lbval">${r.elo}</div>`+
-           `<div class="lbbar" style="height:${h}px;background:${tone(n/Math.max(1,rows.length-1))}"></div>`+
+           `<div class="lbbar" style="height:${h}px;background:${tone(1-n/Math.max(1,rows.length-1))}"></div>`+
            `<div class="lblogo" title="${LABS[r.model]||''}">${logo(r.model)}</div>`+
            `<div class="lbname">${shortName(r.model)}</div><div class="lbrank">#${n+1}</div></div>`;
   }).join('');
@@ -430,9 +430,8 @@ function renderChart(rows){
 async function loadBoard(){
   try{
     const d=await fetch('/api/leaderboard?mode='+mode).then(r=>r.json());
-    // API sorts Elo descending (most human first). The whole site reads sloppiest-first, so #1
-    // here is the model this crowd flagged most often.
-    const rows=[...(d.rows||[])].reverse().filter(r=>!SUP.has(r.model));
+    // API sorts Elo descending (most human first) = the site's cleanest-first order.
+    const rows=[...(d.rows||[])].filter(r=>!SUP.has(r.model));
     GAMES={}; rows.forEach(r=>GAMES[r.model]=+r.games||0);
     renderChart(rows);
     $('lbbody').innerHTML = rows.length ? rows.map((r,n)=>
