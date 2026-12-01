@@ -153,7 +153,9 @@ def load_scenarios():
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--samples", type=int, default=5)
-    ap.add_argument("--models", default=",".join(providers.MODELS))
+    # opt-in models (not yet published) only run when named with --models
+    ap.add_argument("--models", default=",".join(m for m in providers.MODELS
+                                                 if m not in providers.OPT_IN))
     ap.add_argument("--run-id", default=time.strftime("pilot-%Y%m%d-%H%M"))
     ap.add_argument("--workers", type=int, default=8)
     ap.add_argument("--dry-run", action="store_true",

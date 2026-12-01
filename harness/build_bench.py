@@ -26,7 +26,9 @@ import providers  # noqa: E402
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 RUNS = ROOT / "runs"
-BENCH = ROOT / "slop-game" / "public" / "bench.json"
+# private working dir uses slop-game/, the public repo uses site/
+SITE = ROOT / "slop-game" if (ROOT / "slop-game").exists() else ROOT / "site"
+BENCH = SITE / "public" / "bench.json"
 DOMAINS = ["email", "social", "essay", "slack"]
 
 # Display name + lab per alias. Anything generated but missing here is a hard
@@ -269,10 +271,9 @@ def compute_spreads(rows, models, baselines, rs_mod):
                 if (m, d) not in pc:
                     continue
                 _, ht = pc[(m, d)]
-                mult = []
-                for s in sample[d]:
-                    mult.extend(byscen[(m, d)].get(s, []))
-                sc = rs_mod.score_from_precomp(mult, ht, hpvar[d])
+                groups = [byscen[(m, d)].get(s, []) for s in sample[d]]
+                mult = [x for g in groups for x in g]
+                sc = rs_mod.score_from_precomp(mult, ht, hpvar[d], groups)
                 if sc is not None:
                     dvals.append(sc)
             overall[m] = st.mean(dvals) if dvals else None

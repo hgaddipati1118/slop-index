@@ -215,7 +215,7 @@
     hidden. You flag the one that feels more like AI slop (or mark both). Each vote is a pairwise comparison, and we turn
     the stream of comparisons into an <b>Elo rating with draws</b> (a standard Bradley-Terry update, K=32): the model you
     left alone gains, the one you flagged loses, and marking both a draw converges the two toward each other. The
-    most-flagged model rises to #1 on the crowd board, and that ranking is fed back in as the 40% human axis in real time.</p>
+    least-flagged model rises to #1 on the crowd board and the most-flagged sinks to the bottom, and that ranking is fed back in as the 40% human axis in real time.</p>
   <p>Votes are defended without getting in your way: a proof-of-human check, a minimum reading dwell so reflex-clicks
     don't count, a per-visitor daily cap, and a raw append-only log for auditing. The goal is a signal that reflects
     people reading carefully, not scripts.</p>
@@ -227,7 +227,7 @@
   <ul>
     <li><b>No LLM judges.</b> We never ask a model to grade another model's writing. Every mechanical number is a
       measurement against fixed human data; the rest is a human vote. There is no model in the scoring loop.</li>
-    <li><b>Slop is not correctness.</b> A low score means writing that reads like AI, not writing that is wrong. A
+    <li><b>Slop is not correctness.</b> A high Slop Score means writing that reads like AI, not writing that is wrong. A
       sloppy-sounding model can still be the right tool for a task; this measures voice, not capability.</li>
     <li><b>Style, not truth.</b> The index says nothing about factual accuracy, reasoning, or safety. It is one lens:
       how human the prose sounds.</li>

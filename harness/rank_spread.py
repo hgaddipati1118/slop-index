@@ -54,17 +54,25 @@ def precompute(rows, baseline):
     return out, ht
 
 
-def score_from_precomp(items, ht, human_pvar):
-    """Recompute the 4 axes + composite from precomputed items (fast)."""
+def score_from_precomp(items, ht, human_pvar, groups=None):
+    """Recompute the 4 axes + composite from precomputed items (fast).
+
+    groups: optional list of item lists, one per bootstrap draw. A scenario drawn
+    twice must count as two separate clusters for templating; merging the draws
+    under one scenario id halves the repetition floor and penalizes a model whose
+    openers are all distinct (found by the Codex review, 2026-12-01)."""
     if not items:
         return None
     # conciseness
     infl = [x["infl"] for x in items if x["infl"] is not None]
     conc = min(100.0, 100.0 * st.mean(infl)) if infl else None
     # templating: opener repetition within scenario
-    by_scen = defaultdict(list)
-    for x in items:
-        by_scen[x["scen"]].append(x["opener"])
+    if groups is not None:
+        by_scen = {i: [x["opener"] for x in g] for i, g in enumerate(groups) if g}
+    else:
+        by_scen = defaultdict(list)
+        for x in items:
+            by_scen[x["scen"]].append(x["opener"])
     ratios = []
     for ops in by_scen.values():
         if len(ops) < 2:
@@ -145,15 +153,15 @@ def main():
                     byscen = defaultdict(list)
                     for x in items:
                         byscen[x["scen"]].append(x)
-                    for s, k in counts.items():
-                        for _ in range(k):
-                            mult.extend(byscen.get(s, []))
-                    sc = score_from_precomp(mult, ht, hpvar[d])
+                    groups = [byscen.get(s, []) for s in scen_sample[d]]
+                    for g in groups:
+                        mult.extend(g)
+                    sc = score_from_precomp(mult, ht, hpvar[d], groups)
                     if sc is not None:
                         dvals.append(sc)
             overall[m] = st.mean(dvals) if dvals else None
         ranked = sorted([m for m in models if overall[m] is not None],
-                        key=lambda m: -overall[m])
+                        key=lambda m: overall[m])   # rank 1 = cleanest, same as the board
         return {m: i + 1 for i, m in enumerate(ranked)}, overall
 
     # point estimate (no resample)
@@ -175,7 +183,7 @@ def main():
 
     print("=" * 70)
     print(f"SLOP INDEX, RANK SPREAD   run={args.run_id}   {B} bootstraps")
-    print("higher Slop Index = sloppier. rank 1 = sloppiest.")
+    print("higher Slop Index = sloppier. rank 1 = cleanest.")
     print("=" * 70)
     print(f"{'rank':>10}  {'model':<24}{'slop':>7}   spread")
     order = sorted(point_overall, key=lambda m: -point_overall[m])

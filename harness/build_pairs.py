@@ -27,7 +27,9 @@ from collections import defaultdict
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 RUNS = ROOT / "runs"
-PUB = ROOT / "slop-game" / "public"
+# private working dir uses slop-game/, the public repo uses site/
+SITE = ROOT / "slop-game" if (ROOT / "slop-game").exists() else ROOT / "site"
+PUB = SITE / "public"
 SCEN = ROOT / "scenarios" / "pilot"
 
 MIN_WORDS = 12   # skip degenerate/near-empty outputs; they make the vote meaningless

@@ -1,4 +1,5 @@
 import pathlib as _pl
+# DEPRECATED: v1 builder, ranks sloppiest-first and ignores harness/superseded.json. Use harness/build_pairs.py.
 _ROOT = _pl.Path(__file__).resolve().parents[2]  # repo root
 """Rebuild site/public/pairs.json across ALL 18 models, balanced.
 For each scenario: R rounds of a random perfect matching over the models that

@@ -103,10 +103,13 @@ The app is static `public/` + serverless `api/` on Vercel, with **Upstash Redis*
 store and **Cloudflare Turnstile** for proof-of-human. To regenerate the data it serves:
 
 ```bash
-python site/scripts/gen_pairs.py         # runs/full-merged -> site/public/pairs.json (blind matchups)
-python site/scripts/build_bench_data.py  # score log + providers prices -> site/public/bench.json
+python harness/build_bench.py --run-id full-merged --write  # -> site/public/bench.json (rank 1 = cleanest, spreads, ties, superseded_by)
+python harness/build_pairs.py --run-id full-merged --per-scenario 12 --write  # -> site/public/pairs.json (current models only) + the allowlist block for site/api/_models.js
 python site/scripts/norm_logos.py        # normalize brand SVGs -> site/public/logos.json
 ```
+
+`site/scripts/gen_pairs.py` and `site/scripts/build_bench_data.py` are the original v1 builders, kept for
+history. Don't use them: they rank sloppiest-first and ignore `harness/superseded.json`.
 
 Deploy: `cd site && vercel --prod`. Required env vars (set in the Vercel project, never in git):
 `TOKEN_SECRET`, `IP_SALT`, `ADMIN_TOKEN`, `TURNSTILE_SITE_KEY`, `TURNSTILE_SECRET`,
@@ -119,7 +122,7 @@ model loses Elo, so least-slop rises to the top.
 1. Add it to `MODELS` (and `PRICES`) in `harness/providers.py`.
 2. `python harness/generate.py --models <alias> --samples 5 --run-id addN`
 3. Merge into `runs/full-merged/outputs.jsonl`, re-run steps 3 and 5.
-4. Add the alias to `site/api/_models.js` (the vote allowlist) and re-run `gen_pairs.py`.
+4. Paste the allowlist block `build_pairs.py` prints into `site/api/_models.js` (keep every older ID so past votes still replay).
 
 ## Gotchas we already hit (don't relearn them)
 

@@ -342,7 +342,7 @@ function renderBand(crowd){
   $('band').innerHTML=[
     ['top','Least AI slop',cleanest.name,`Slop Score ${r0(cleanest.slop)} · ${cleanest.lab}`],
     ['hot','Most AI slop',sloppiest.name,`Slop Score ${r0(sloppiest.slop)} · ${sloppiest.lab}`],
-    ['live','Crowd flags most',flagged,`from ${total.toLocaleString()} human vote${total===1?'':'s'}`]
+    ['live','Lowest crowd rating',flagged,`from ${total.toLocaleString()} human vote${total===1?'':'s'}`]
   ].map(([c,k,v,d])=>`<div class="scard ${c}"><div class="k">${k}</div><div class="v">${v}</div><div class="d">${d}</div></div>`).join('');
 }
 

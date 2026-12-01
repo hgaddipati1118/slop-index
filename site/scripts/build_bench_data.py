@@ -1,4 +1,5 @@
 import pathlib as _pl
+# DEPRECATED: v1 builder, ranks sloppiest-first. Use harness/build_bench.py.
 _ROOT = _pl.Path(__file__).resolve().parents[2]  # repo root
 """Assemble the benchmark results into one JSON for the page:
 overall + per-axis Slop Index, rank-spread ranges, tie groups, prices, Pangram.

@@ -280,6 +280,11 @@ def _manual_cost(alias, prompt_tokens, completion_tokens):
     return (prompt_tokens * in_price + completion_tokens * out_price) / 1_000_000
 
 
+# Models that are wired up but not yet on the published board. generate.py leaves them
+# out of default runs, so a plain full run can't silently add one and shift everyone's
+# normalization. Remove an alias from here once it's published.
+OPT_IN = {"ink"}
+
 INK_BASE = "https://ink.ego.ist"
 
 
