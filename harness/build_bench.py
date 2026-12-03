@@ -122,7 +122,7 @@ META = {
     "beam-1.0": ("Beam 1.0", "Reflection"),
     "nemotron-3.5-super": ("Nemotron 3.5 Super", "Nvidia"),
     "ling-3.2-flash": ("Ling 3.2 Flash", "inclusionAI"),
-    "echo": ("Echo", "Slashy (ours)"),
+    "echo": ("Prose", "Slashy (ours)"),   # renamed from Echo 2026-12-02; id stays "echo" so votes carry over
     "ink": ("Ink", "Egoist Machines"),
 }
 

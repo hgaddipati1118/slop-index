@@ -283,9 +283,9 @@ async function boot(){
 // 1/(games+10) (0 games is ~19x a 180-game model), then a uniformly random unseen pair
 // containing it, so its opponent is usually an established model that anchors its Elo.
 let GAMES={}; const SEEN=new Set(), SUP=new Set();
-// Echo (Slashy's own model, added 11/2026) is featured 6x as often (~5x the exposure of other models)
+// Prose (Slashy's own model, id 'echo', added 11/2026) is featured 6x as often (~5x the exposure of other models)
 // until it has 200 votes, so its crowd score settles faster. Exposure changes how fast a score
-// converges, not which way: Echo still has to win blind votes. Disclosed on /methodology#echo.
+// converges, not which way: Prose still has to win blind votes. Disclosed on /methodology#echo.
 const ECHO_BOOST=6, ECHO_BOOST_UNTIL=200;
 const weightOf=m=>(m==='echo'&&(GAMES[m]||0)<ECHO_BOOST_UNTIL?ECHO_BOOST:1)/((GAMES[m]||0)+10);
 function nextPair(){

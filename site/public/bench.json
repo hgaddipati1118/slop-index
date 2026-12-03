@@ -2,7 +2,7 @@
  "models": [
   {
    "id": "echo",
-   "name": "Echo",
+   "name": "Prose",
    "lab": "Slashy (ours)",
    "overall": 16.4,
    "email": 20.0,
@@ -19,7 +19,7 @@
    "pangram": null,
    "superseded_by": null,
    "rank": 1,
-   "spread": "1\u20134"
+   "spread": "1–4"
   },
   {
    "id": "motif-3",
@@ -40,7 +40,7 @@
    "pangram": null,
    "superseded_by": null,
    "rank": 2,
-   "spread": "1\u20134"
+   "spread": "1–4"
   },
   {
    "id": "inkling-2-mini",
@@ -61,7 +61,7 @@
    "pangram": null,
    "superseded_by": null,
    "rank": 3,
-   "spread": "1\u20135"
+   "spread": "1–5"
   },
   {
    "id": "nemotron-3.5-lightning",
@@ -82,7 +82,7 @@
    "pangram": null,
    "superseded_by": null,
    "rank": 4,
-   "spread": "1\u20136"
+   "spread": "1–6"
   },
   {
    "id": "mistral-large-4",
@@ -103,7 +103,7 @@
    "pangram": null,
    "superseded_by": null,
    "rank": 5,
-   "spread": "3\u20139"
+   "spread": "3–9"
   },
   {
    "id": "beam-1.0",
@@ -124,7 +124,7 @@
    "pangram": null,
    "superseded_by": null,
    "rank": 6,
-   "spread": "5\u201314"
+   "spread": "5–14"
   },
   {
    "id": "deepseek-v4-pro-0813",
@@ -145,7 +145,7 @@
    "pangram": null,
    "superseded_by": null,
    "rank": 7,
-   "spread": "5\u201314"
+   "spread": "5–14"
   },
   {
    "id": "inkling-small",
@@ -166,7 +166,7 @@
    "pangram": null,
    "superseded_by": "inkling-2-small",
    "rank": 8,
-   "spread": "4\u201312"
+   "spread": "4–12"
   },
   {
    "id": "ling-3.2-flash",
@@ -187,7 +187,7 @@
    "pangram": null,
    "superseded_by": null,
    "rank": 9,
-   "spread": "6\u201315"
+   "spread": "6–15"
   },
   {
    "id": "nemotron-3.5-super",
@@ -208,7 +208,7 @@
    "pangram": null,
    "superseded_by": null,
    "rank": 10,
-   "spread": "6\u201319"
+   "spread": "6–19"
   },
   {
    "id": "kimi-k2p6",
@@ -229,7 +229,7 @@
    "pangram": 100,
    "superseded_by": "kimi-k3",
    "rank": 11,
-   "spread": "6\u201320"
+   "spread": "6–20"
   },
   {
    "id": "mercury-2.5",
@@ -250,7 +250,7 @@
    "pangram": null,
    "superseded_by": "mercury-3",
    "rank": 12,
-   "spread": "7\u201320"
+   "spread": "7–20"
   },
   {
    "id": "solar-mini-4.5",
@@ -271,7 +271,7 @@
    "pangram": null,
    "superseded_by": null,
    "rank": 13,
-   "spread": "7\u201323"
+   "spread": "7–23"
   },
   {
    "id": "mercury-3",
@@ -292,7 +292,7 @@
    "pangram": null,
    "superseded_by": null,
    "rank": 14,
-   "spread": "9\u201324"
+   "spread": "9–24"
   },
   {
    "id": "particle-1",
@@ -313,7 +313,7 @@
    "pangram": null,
    "superseded_by": null,
    "rank": 15,
-   "spread": "10\u201326"
+   "spread": "10–26"
   },
   {
    "id": "deepseek-v4.1-flash",
@@ -334,7 +334,7 @@
    "pangram": null,
    "superseded_by": "deepseek-v4.1-flash-1017",
    "rank": 16,
-   "spread": "11\u201329"
+   "spread": "11–29"
   },
   {
    "id": "step-5",
@@ -355,7 +355,7 @@
    "pangram": null,
    "superseded_by": null,
    "rank": 17,
-   "spread": "11\u201328"
+   "spread": "11–28"
   },
   {
    "id": "inkling",
@@ -376,7 +376,7 @@
    "pangram": null,
    "superseded_by": null,
    "rank": 18,
-   "spread": "11\u201328"
+   "spread": "11–28"
   },
   {
    "id": "minimax-m3",
@@ -397,7 +397,7 @@
    "pangram": 100,
    "superseded_by": null,
    "rank": 19,
-   "spread": "12\u201329"
+   "spread": "12–29"
   },
   {
    "id": "muse-ember",
@@ -418,7 +418,7 @@
    "pangram": null,
    "superseded_by": null,
    "rank": 20,
-   "spread": "13\u201335"
+   "spread": "13–35"
   },
   {
    "id": "muse-spark-1.1",
@@ -439,7 +439,7 @@
    "pangram": 100,
    "superseded_by": "muse-spark-1.3",
    "rank": 21,
-   "spread": "12\u201334"
+   "spread": "12–34"
   },
   {
    "id": "grok-4.6",
@@ -460,7 +460,7 @@
    "pangram": null,
    "superseded_by": "grok-4.7",
    "rank": 22,
-   "spread": "14\u201336"
+   "spread": "14–36"
   },
   {
    "id": "glm-5.3-prime",
@@ -481,7 +481,7 @@
    "pangram": null,
    "superseded_by": null,
    "rank": 23,
-   "spread": "14\u201335"
+   "spread": "14–35"
   },
   {
    "id": "deepseek-v4.1-flash-1017",
@@ -502,7 +502,7 @@
    "pangram": null,
    "superseded_by": null,
    "rank": 24,
-   "spread": "16\u201335"
+   "spread": "16–35"
   },
   {
    "id": "qwen3.7-flash",
@@ -523,7 +523,7 @@
    "pangram": null,
    "superseded_by": "qwen3.8-flash",
    "rank": 25,
-   "spread": "12\u201332"
+   "spread": "12–32"
   },
   {
    "id": "deepseek-v4-pro",
@@ -544,7 +544,7 @@
    "pangram": 100,
    "superseded_by": "deepseek-v4-pro-0813",
    "rank": 26,
-   "spread": "5\u201362"
+   "spread": "5–62"
   },
   {
    "id": "solar-pro-4",
@@ -565,7 +565,7 @@
    "pangram": null,
    "superseded_by": null,
    "rank": 27,
-   "spread": "13\u201335"
+   "spread": "13–35"
   },
   {
    "id": "grok-4.5",
@@ -586,7 +586,7 @@
    "pangram": 100,
    "superseded_by": "grok-4.7",
    "rank": 28,
-   "spread": "15\u201335"
+   "spread": "15–35"
   },
   {
    "id": "hy4-preview",
@@ -607,7 +607,7 @@
    "pangram": null,
    "superseded_by": "hy4",
    "rank": 29,
-   "spread": "19\u201344"
+   "spread": "19–44"
   },
   {
    "id": "gemini-3.1-pro-preview",
@@ -628,7 +628,7 @@
    "pangram": 100,
    "superseded_by": "gemini-4-argon",
    "rank": 30,
-   "spread": "19\u201339"
+   "spread": "19–39"
   },
   {
    "id": "glm-5.3",
@@ -649,7 +649,7 @@
    "pangram": null,
    "superseded_by": null,
    "rank": 31,
-   "spread": "19\u201339"
+   "spread": "19–39"
   },
   {
    "id": "claude-haiku-4-5",
@@ -670,7 +670,7 @@
    "pangram": 100,
    "superseded_by": "claude-haiku-5.5",
    "rank": 32,
-   "spread": "22\u201346"
+   "spread": "22–46"
   },
   {
    "id": "muse-spark-1.3",
@@ -691,7 +691,7 @@
    "pangram": null,
    "superseded_by": null,
    "rank": 33,
-   "spread": "21\u201341"
+   "spread": "21–41"
   },
   {
    "id": "gemini-4-hydrogen",
@@ -712,7 +712,7 @@
    "pangram": null,
    "superseded_by": null,
    "rank": 34,
-   "spread": "26\u201344"
+   "spread": "26–44"
   },
   {
    "id": "nex-n2.6",
@@ -733,7 +733,7 @@
    "pangram": null,
    "superseded_by": null,
    "rank": 35,
-   "spread": "25\u201345"
+   "spread": "25–45"
   },
   {
    "id": "inkling-2-small",
@@ -754,7 +754,7 @@
    "pangram": null,
    "superseded_by": null,
    "rank": 36,
-   "spread": "25\u201350"
+   "spread": "25–50"
   },
   {
    "id": "gpt-6-luna",
@@ -775,7 +775,7 @@
    "pangram": null,
    "superseded_by": null,
    "rank": 37,
-   "spread": "27\u201353"
+   "spread": "27–53"
   },
   {
    "id": "gpt-6.2-astra-pro",
@@ -796,7 +796,7 @@
    "pangram": null,
    "superseded_by": null,
    "rank": 38,
-   "spread": "31\u201355"
+   "spread": "31–55"
   },
   {
    "id": "gpt-6.2-astra",
@@ -817,7 +817,7 @@
    "pangram": null,
    "superseded_by": null,
    "rank": 39,
-   "spread": "29\u201353"
+   "spread": "29–53"
   },
   {
    "id": "hy4-flash",
@@ -838,7 +838,7 @@
    "pangram": null,
    "superseded_by": null,
    "rank": 40,
-   "spread": "30\u201356"
+   "spread": "30–56"
   },
   {
    "id": "gemini-3.6-flash",
@@ -859,7 +859,7 @@
    "pangram": null,
    "superseded_by": "gemini-3.8-flash",
    "rank": 41,
-   "spread": "31\u201352"
+   "spread": "31–52"
   },
   {
    "id": "grok-4.7",
@@ -880,7 +880,7 @@
    "pangram": null,
    "superseded_by": null,
    "rank": 42,
-   "spread": "28\u201355"
+   "spread": "28–55"
   },
   {
    "id": "muse-wonder",
@@ -901,7 +901,7 @@
    "pangram": null,
    "superseded_by": null,
    "rank": 43,
-   "spread": "28\u201352"
+   "spread": "28–52"
   },
   {
    "id": "kimi-k3",
@@ -922,7 +922,7 @@
    "pangram": null,
    "superseded_by": null,
    "rank": 44,
-   "spread": "34\u201358"
+   "spread": "34–58"
   },
   {
    "id": "gpt-5.4-mini",
@@ -943,7 +943,7 @@
    "pangram": 100,
    "superseded_by": "gpt-6-luna",
    "rank": 45,
-   "spread": "35\u201360"
+   "spread": "35–60"
   },
   {
    "id": "hy4",
@@ -964,7 +964,7 @@
    "pangram": null,
    "superseded_by": null,
    "rank": 46,
-   "spread": "35\u201362"
+   "spread": "35–62"
   },
   {
    "id": "gpt-6-luna-pro",
@@ -985,7 +985,7 @@
    "pangram": null,
    "superseded_by": null,
    "rank": 47,
-   "spread": "36\u201360"
+   "spread": "36–60"
   },
   {
    "id": "gpt-6.1-terra-pro",
@@ -1006,7 +1006,7 @@
    "pangram": null,
    "superseded_by": null,
    "rank": 48,
-   "spread": "38\u201363"
+   "spread": "38–63"
   },
   {
    "id": "kimi-k3.1-pro",
@@ -1027,7 +1027,7 @@
    "pangram": null,
    "superseded_by": null,
    "rank": 49,
-   "spread": "42\u201360"
+   "spread": "42–60"
   },
   {
    "id": "muse-spark-open",
@@ -1048,7 +1048,7 @@
    "pangram": null,
    "superseded_by": null,
    "rank": 50,
-   "spread": "33\u201359"
+   "spread": "33–59"
   },
   {
    "id": "claude-haiku-5.5",
@@ -1069,7 +1069,7 @@
    "pangram": null,
    "superseded_by": null,
    "rank": 51,
-   "spread": "35\u201361"
+   "spread": "35–61"
   },
   {
    "id": "gemini-3.5-flash",
@@ -1090,7 +1090,7 @@
    "pangram": 100,
    "superseded_by": "gemini-3.8-flash",
    "rank": 52,
-   "spread": "40\u201361"
+   "spread": "40–61"
   },
   {
    "id": "gpt-6-sol",
@@ -1111,7 +1111,7 @@
    "pangram": null,
    "superseded_by": "gpt-6.2-sol",
    "rank": 53,
-   "spread": "41\u201365"
+   "spread": "41–65"
   },
   {
    "id": "qwen3.8-max-prime",
@@ -1132,7 +1132,7 @@
    "pangram": null,
    "superseded_by": null,
    "rank": 54,
-   "spread": "39\u201371"
+   "spread": "39–71"
   },
   {
    "id": "gemini-3.7-flash",
@@ -1153,7 +1153,7 @@
    "pangram": null,
    "superseded_by": "gemini-3.8-flash",
    "rank": 55,
-   "spread": "39\u201363"
+   "spread": "39–63"
   },
   {
    "id": "gemini-4-neon",
@@ -1174,7 +1174,7 @@
    "pangram": null,
    "superseded_by": null,
    "rank": 56,
-   "spread": "45\u201366"
+   "spread": "45–66"
   },
   {
    "id": "gpt-6-sol-pro",
@@ -1195,7 +1195,7 @@
    "pangram": null,
    "superseded_by": "gpt-6.2-sol-pro",
    "rank": 57,
-   "spread": "44\u201367"
+   "spread": "44–67"
   },
   {
    "id": "gpt-6.1-terra",
@@ -1216,7 +1216,7 @@
    "pangram": null,
    "superseded_by": null,
    "rank": 58,
-   "spread": "46\u201367"
+   "spread": "46–67"
   },
   {
    "id": "qwen3.8-max",
@@ -1237,7 +1237,7 @@
    "pangram": null,
    "superseded_by": "qwen4-max",
    "rank": 59,
-   "spread": "43\u201365"
+   "spread": "43–65"
   },
   {
    "id": "qwen3.7-max",
@@ -1258,7 +1258,7 @@
    "pangram": 100,
    "superseded_by": "qwen4-max",
    "rank": 60,
-   "spread": "41\u201365"
+   "spread": "41–65"
   },
   {
    "id": "gemini-3.8-flash",
@@ -1279,7 +1279,7 @@
    "pangram": null,
    "superseded_by": null,
    "rank": 61,
-   "spread": "43\u201365"
+   "spread": "43–65"
   },
   {
    "id": "claude-fable-5.2",
@@ -1300,7 +1300,7 @@
    "pangram": null,
    "superseded_by": null,
    "rank": 62,
-   "spread": "50\u201369"
+   "spread": "50–69"
   },
   {
    "id": "gemini-4-carbon",
@@ -1321,7 +1321,7 @@
    "pangram": null,
    "superseded_by": null,
    "rank": 63,
-   "spread": "53\u201371"
+   "spread": "53–71"
   },
   {
    "id": "gpt-6.2-sol",
@@ -1342,7 +1342,7 @@
    "pangram": null,
    "superseded_by": null,
    "rank": 64,
-   "spread": "53\u201372"
+   "spread": "53–72"
   },
   {
    "id": "claude-sonnet-5",
@@ -1363,7 +1363,7 @@
    "pangram": 100,
    "superseded_by": "claude-sonnet-5.5",
    "rank": 65,
-   "spread": "58\u201374"
+   "spread": "58–74"
   },
   {
    "id": "gpt-6.2-sol-pro",
@@ -1384,7 +1384,7 @@
    "pangram": null,
    "superseded_by": null,
    "rank": 66,
-   "spread": "59\u201374"
+   "spread": "59–74"
   },
   {
    "id": "glm-5.2",
@@ -1405,7 +1405,7 @@
    "pangram": 100,
    "superseded_by": "glm-5.3",
    "rank": 67,
-   "spread": "57\u201376"
+   "spread": "57–76"
   },
   {
    "id": "minimax-m3.1-flash",
@@ -1426,7 +1426,7 @@
    "pangram": null,
    "superseded_by": null,
    "rank": 68,
-   "spread": "55\u201378"
+   "spread": "55–78"
   },
   {
    "id": "qwen3.8-flash",
@@ -1447,7 +1447,7 @@
    "pangram": null,
    "superseded_by": null,
    "rank": 69,
-   "spread": "55\u201377"
+   "spread": "55–77"
   },
   {
    "id": "gpt-6-astra-pro",
@@ -1468,7 +1468,7 @@
    "pangram": null,
    "superseded_by": "gpt-6.2-astra-pro",
    "rank": 70,
-   "spread": "63\u201378"
+   "spread": "63–78"
   },
   {
    "id": "gpt-6.1-sol-pro",
@@ -1489,7 +1489,7 @@
    "pangram": null,
    "superseded_by": "gpt-6.2-sol-pro",
    "rank": 71,
-   "spread": "66\u201377"
+   "spread": "66–77"
   },
   {
    "id": "gpt-5.6-luna",
@@ -1510,7 +1510,7 @@
    "pangram": 100,
    "superseded_by": "gpt-6-luna",
    "rank": 72,
-   "spread": "65\u201379"
+   "spread": "65–79"
   },
   {
    "id": "gpt-5.6-sol",
@@ -1531,7 +1531,7 @@
    "pangram": 100,
    "superseded_by": "gpt-6.2-sol",
    "rank": 73,
-   "spread": "63\u201378"
+   "spread": "63–78"
   },
   {
    "id": "claude-opus-4-8",
@@ -1552,7 +1552,7 @@
    "pangram": 100,
    "superseded_by": "claude-opus-5.5",
    "rank": 74,
-   "spread": "64\u201377"
+   "spread": "64–77"
   },
   {
    "id": "gpt-6.1-sol",
@@ -1573,7 +1573,7 @@
    "pangram": null,
    "superseded_by": "gpt-6.2-sol",
    "rank": 75,
-   "spread": "68\u201379"
+   "spread": "68–79"
   },
   {
    "id": "gpt-5.6-terra",
@@ -1594,7 +1594,7 @@
    "pangram": 100,
    "superseded_by": "gpt-6.1-terra",
    "rank": 76,
-   "spread": "68\u201380"
+   "spread": "68–80"
   },
   {
    "id": "gpt-6-astra",
@@ -1615,7 +1615,7 @@
    "pangram": null,
    "superseded_by": "gpt-6.2-astra",
    "rank": 77,
-   "spread": "69\u201380"
+   "spread": "69–80"
   },
   {
    "id": "claude-fable-5.1",
@@ -1636,7 +1636,7 @@
    "pangram": null,
    "superseded_by": "claude-fable-5.2",
    "rank": 78,
-   "spread": "69\u201380"
+   "spread": "69–80"
   },
   {
    "id": "gemini-4-argon",
@@ -1657,7 +1657,7 @@
    "pangram": null,
    "superseded_by": null,
    "rank": 79,
-   "spread": "71\u201382"
+   "spread": "71–82"
   },
   {
    "id": "claude-fable-5",
@@ -1678,7 +1678,7 @@
    "pangram": 100,
    "superseded_by": "claude-fable-5.2",
    "rank": 80,
-   "spread": "76\u201383"
+   "spread": "76–83"
   },
   {
    "id": "claude-opus-5",
@@ -1699,7 +1699,7 @@
    "pangram": null,
    "superseded_by": "claude-opus-5.5",
    "rank": 81,
-   "spread": "80\u201385"
+   "spread": "80–85"
   },
   {
    "id": "claude-opus-5.5",
@@ -1720,7 +1720,7 @@
    "pangram": null,
    "superseded_by": null,
    "rank": 82,
-   "spread": "80\u201384"
+   "spread": "80–84"
   },
   {
    "id": "qwen4-max",
@@ -1741,7 +1741,7 @@
    "pangram": null,
    "superseded_by": null,
    "rank": 83,
-   "spread": "79\u201385"
+   "spread": "79–85"
   },
   {
    "id": "claude-sonnet-5.5",
@@ -1762,7 +1762,7 @@
    "pangram": null,
    "superseded_by": null,
    "rank": 84,
-   "spread": "80\u201385"
+   "spread": "80–85"
   },
   {
    "id": "mimo-v2.6-flash",
@@ -1783,7 +1783,7 @@
    "pangram": null,
    "superseded_by": null,
    "rank": 85,
-   "spread": "84\u201387"
+   "spread": "84–87"
   },
   {
    "id": "mistral-large",
@@ -1804,7 +1804,7 @@
    "pangram": 100,
    "superseded_by": "mistral-large-4",
    "rank": 86,
-   "spread": "84\u201387"
+   "spread": "84–87"
   },
   {
    "id": "seed-2.1-turbo",
@@ -1825,7 +1825,7 @@
    "pangram": null,
    "superseded_by": null,
    "rank": 87,
-   "spread": "83\u201387"
+   "spread": "83–87"
   }
  ],
  "tie_groups": [
