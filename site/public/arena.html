@@ -422,8 +422,8 @@ function renderChart(rows){
   if(!rows.length){el.innerHTML='<div class="lbempty">be the first to flag some slop</div>';return;}
   const elos=rows.map(r=>+r.elo), mn=Math.min(...elos), mx=Math.max(...elos), span=Math.max(1,mx-mn);
   el.innerHTML=rows.map((r,n)=>{
-    // rows arrive cleanest first (highest Elo); bar height still tracks slop, so the tallest bar is the LOWEST Elo
-    const h=Math.round(96+(1-(+r.elo-mn)/span)*250);
+    // rows arrive best first (highest Elo); bar height tracks the Elo printed on it, so the tallest bar is #1
+    const h=Math.round(96+((+r.elo-mn)/span)*250);
     return `<div class="lbcol${n===0?' top':''}"><div class="lbval">${r.elo}</div>`+
            `<div class="lbbar" style="height:${h}px;background:${tone(1-n/Math.max(1,rows.length-1))}"></div>`+
            `<div class="lblogo" title="${LABS[r.model]||''}">${logo(r.model)}</div>`+

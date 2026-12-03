@@ -431,7 +431,7 @@ function renderCrowdChart(crowd){
   // #1 here is the model the crowd flagged least. Elo keeps its native direction.
   rows=[...rows].filter(r=>SHOWALL||!(byId[r.model]||{}).superseded_by);
   el.innerHTML=rows.map((r,n)=>{
-    const hNorm=(+r.elo-mn)/span, slopNorm=1-hNorm, h=Math.round(96+slopNorm*250);
+    const hNorm=(+r.elo-mn)/span, h=Math.round(96+hNorm*250);   // bar tracks the Elo on it: tallest = #1
     return `<div class="col${n===0?' top':''}">
       <div class="val">${r.elo}</div>
       <div class="bar" style="height:${h}px;background:${heat(hNorm)}"></div>
