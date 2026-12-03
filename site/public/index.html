@@ -316,7 +316,7 @@ const CODE={'Anthropic':'A','OpenAI':'O','Google':'G','xAI':'X','Moonshot':'K','
   'Zhipu':'Z','Alibaba':'Q','MiniMax':'MM','Mistral':'ML','Meta':'M','Tencent':'TC','Thinking Machines':'TM','ByteDance':'BD','Inception':'IN','Nvidia':'NV','Particle':'PA','Nex AGI':'NX','Motif':'MT'};
 const logo=lab=>LOGOS[lab]||`<span class="mono">${CODE[lab]||(lab||'?')[0]}</span>`;
 
-// manual-blue ramp by slop: ultramarine (the sloppiest, bottom) -> soft periwinkle -> pale wash (the cleanest, #1)
+// manual-blue ramp: ultramarine (the cleanest, #1) -> soft periwinkle -> pale wash (the sloppiest, bottom)
 function tone(t){
   const s=[[10,53,240],[151,163,241],[228,231,249]];
   const seg=Math.min(1,Math.floor(t*2)), f=(t*2)-seg, a=s[seg], b=s[seg+1];
@@ -341,8 +341,8 @@ function renderBoard(){
   const rows=[...DATA.models].filter(m=>!m.superseded_by).sort((a,b)=>a.slop-b.slop);
   const vs=rows.map(r=>r.slop),mn=Math.min(...vs),mx=Math.max(...vs);
   $('board').innerHTML=rows.map((r,n)=>{
-    const t=1-n/Math.max(1,rows.length-1);
-    const w=16+((r.slop-mn)/Math.max(1e-9,mx-mn))*84;
+    const t=n/Math.max(1,rows.length-1);   // #1 = boldest
+    const w=16+((mx-r.slop)/Math.max(1e-9,mx-mn))*84;   // bar = how clean: #1 longest
     const pad=String(n+1).padStart(2,'0');
     return `<div class="row${n===0?' lead':''}">
       <div class="rk">${pad}</div>

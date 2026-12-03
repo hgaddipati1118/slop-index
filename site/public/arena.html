@@ -425,7 +425,7 @@ function renderChart(rows){
     // rows arrive best first (highest Elo); bar height tracks the Elo printed on it, so the tallest bar is #1
     const h=Math.round(96+((+r.elo-mn)/span)*250);
     return `<div class="lbcol${n===0?' top':''}"><div class="lbval">${r.elo}</div>`+
-           `<div class="lbbar" style="height:${h}px;background:${tone(1-n/Math.max(1,rows.length-1))}"></div>`+
+           `<div class="lbbar" style="height:${h}px;background:${tone(n/Math.max(1,rows.length-1))}"></div>`+
            `<div class="lblogo" title="${LABS[r.model]||''}">${logo(r.model)}</div>`+
            `<div class="lbname">${shortName(r.model)}</div><div class="lbrank">#${n+1}</div></div>`;
   }).join('');

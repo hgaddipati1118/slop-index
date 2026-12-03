@@ -53,7 +53,7 @@
   .tabnote{text-align:center;font-family:var(--mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;
     color:var(--muted);margin:10px auto 0;max-width:640px;line-height:1.8}
   .tabnote b{color:var(--blue);font-weight:400}
-  .legend .ramp{height:9px;width:150px;border-radius:5px;background:linear-gradient(90deg,#cdccd2,#8a94b8,#4457C4)}
+  .legend .ramp{height:9px;width:150px;border-radius:5px;background:linear-gradient(90deg,#4457C4,#8a94b8,#cdccd2)}
 
   /* table */
   .twrap{overflow-x:auto;border:1px solid var(--line);border-radius:16px;background:var(--card)}
@@ -271,7 +271,7 @@ const $=id=>document.getElementById(id);
 const r0=v=>v==null?'-':Math.round(v);
 const nameOf=id=>(byId[id]||{}).name||id, labOf=id=>(byId[id]||{}).lab||'';
 
-// ultramarine (human) -> soft -> pale wash (slop), the manual ramp (matches the home board).
+// ultramarine (t=0, the cleanest) -> soft -> pale wash (t=1, the sloppiest), the manual ramp (matches the home board).
 // t is CLAMPED so a stray NaN/out-of-range value can never index past the stops and throw,
 // which would silently abort the whole chart render (the "tab click does nothing" failure).
 function heat(t){
@@ -357,8 +357,10 @@ function renderTabs(){
 function renderChart(){
   const key=dom==='overall'?'slop':('s_'+dom);
   const rows=[...shown()].filter(r=>r[key]!=null).sort((a,b)=>a[key]-b[key]);
+  const cv=rows.map(r=>r[key]), cmn=Math.min(...cv), cmx=Math.max(...cv), csp=Math.max(1e-9,cmx-cmn);
   $('chart').innerHTML=rows.map((r,n)=>{
-    const v=r[key], t=(100-v)/100, h=Math.round(60+(v/100)*285);
+    // bar = how clean (tallest and boldest = #1, least slop); the number on it is the Slop Score
+    const v=r[key], t=(v-cmn)/csp, h=Math.round(60+((cmx-v)/csp)*285);
     return `<div class="col${n===0?' top':''}">
       <div class="val">${r0(v)}</div>
       <div class="bar" style="height:${h}px;background:${heat(t)}"></div>
@@ -434,7 +436,7 @@ function renderCrowdChart(crowd){
     const hNorm=(+r.elo-mn)/span, h=Math.round(96+hNorm*250);   // bar tracks the Elo on it: tallest = #1
     return `<div class="col${n===0?' top':''}">
       <div class="val">${r.elo}</div>
-      <div class="bar" style="height:${h}px;background:${heat(hNorm)}"></div>
+      <div class="bar" style="height:${h}px;background:${heat(1-hNorm)}"></div>
       <div class="logo" title="${labOf(r.model)}">${logo(labOf(r.model))}</div>
       <div class="nm">${nameOf(r.model)}</div><div class="rk">#${n+1}</div></div>`;
   }).join('');
