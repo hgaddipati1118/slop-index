@@ -5,7 +5,7 @@
 // defense-in-depth + a clean audit trail to filter bad actors AFTER the fact):
 //   1. Roster allowlist  , reject fake/garbage model names (no leaderboard injection).
 //   2. Field length caps  , no storage-bloat abuse.
-//   3. Dwell check        , a vote < 1.2s after the pair was shown doesn't count.
+//   3. Dwell check        , a vote < 2s after the pair was shown doesn't count.
 //   4. Per-voter + per-IP floor (1.5s) and daily caps, rotating fingerprints
 //      from one IP still hit the IP limit; rotating IPs is the residual hole.
 //   5. Permanent raw log with a SALTED IP HASH, groupable for bot detection
@@ -22,7 +22,7 @@ const MAX_PAIR_AGE_MS = 30 * 60 * 1000;
 
 const K = 32;
 const MIN_GAP_MS = 1500;
-const MIN_DWELL_MS = 1200;
+const MIN_DWELL_MS = 2000;   // raised from 1.2s on 2026-12-02: nobody reads two samples in under 2s
 const DAILY_CAP_FP = 400;   // per fingerprint
 const DAILY_CAP_IP = 800;   // per IP (higher, NAT/shared networks are legit)
 const SALT = process.env.IP_SALT || 'slop-default-salt';
