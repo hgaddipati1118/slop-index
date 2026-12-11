@@ -144,6 +144,9 @@ MODELS = {
     # other model. Writes take only a `prompt` (no system role), so the scaffold is prepended to the brief.
     # Key in INK_API_KEY (issued to Slashy by Egoist for this benchmark; words are not billed to us).
     "ink": "ink/writes",
+    # HumanWrite 31B (Argon Robotics). OpenAI-compatible endpoint, server-side default sampler
+    # (temp 0.92, min_p 0.03, single sample best_of_n=1). Free benchmark key in HUMANWRITE_API_KEY.
+    "humanwrite-31b": "openai/humanwrite-31b",
 }
 
 # Per-alias extra kwargs for models on custom (non-standard) endpoints. The key
@@ -153,6 +156,10 @@ EXTRA = {
     "echo": lambda: {
         "api_base": "https://api.slashy.com/v1",
         "api_key": os.environ["SLASHY_API_KEY"],
+    },
+    "humanwrite-31b": lambda: {
+        "api_base": "https://deepanshu-83165--humanwrite.us-east.modal.run/v1",
+        "api_key": os.environ["HUMANWRITE_API_KEY"],
     },
     "muse-spark-1.1": lambda: {
         "api_base": "https://api.meta.ai/v1",
@@ -267,6 +274,7 @@ PRICES = {
     "nemotron-3.5-super": (0.15, 0.45),
     "ling-3.2-flash": (0.3, 0.9),
     "echo": (1.00, 2.50),  # labs.slashy.com list price
+    "humanwrite-31b": (1.00, 2.50),  # free benchmark key issued to Slashy
 }
 
 
@@ -283,7 +291,7 @@ def _manual_cost(alias, prompt_tokens, completion_tokens):
 # Models that are wired up but not yet on the published board. generate.py leaves them
 # out of default runs, so a plain full run can't silently add one and shift everyone's
 # normalization. Remove an alias from here once it's published.
-OPT_IN = {"ink"}
+OPT_IN = {"ink", "humanwrite-31b"}
 
 INK_BASE = "https://ink.ego.ist"
 

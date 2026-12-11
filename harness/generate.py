@@ -105,6 +105,7 @@ COST_PER_GEN = {
     "ling-3.2-flash": 0.0025,
     "echo": 0.0030,
     "ink": 0.0001,  # free benchmark key from Egoist
+    "humanwrite-31b": 0.0001,  # free benchmark key from Argon Robotics
 }
 DEFAULT_COST_PER_GEN = 0.0100  # conservative for an unmeasured model
 
