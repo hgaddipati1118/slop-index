@@ -1,0 +1,153 @@
+{
+  "schema_version": 1,
+  "run_id": "super-internal-20261211",
+  "upstream_repository": "https://github.com/hgaddipati1118/slop-index",
+  "upstream_commit": "6cc469b881efe5a3ed0c4b4becc6f420dfa7b237",
+  "upstream_source_sha256": {
+    "baselines/email/stats.json": "0bb2f4bc90dff92a2d87543a615615d4adff6ce99a2b085ada5a354f5bcd5f2e",
+    "baselines/essay/stats.json": "944479b10828f753679392ef4ac1960563664eeef3ec3b1a3655bc3bf392be07",
+    "baselines/slack/stats.json": "e0ec591cff90b72df570d8237ed93e630eaddc6a8a398b4feab12c57eed0a6af",
+    "baselines/social/stats.json": "684989e575631c106086bec73fe54cb95783e029f823d8e2f857fe2f8468e015",
+    "harness/analyze.py": "0246c4ce0b2280be5c0f50b18884d33b3d8041ebd19611b46fddf88f7e677ccb",
+    "harness/generate.py": "948c815fd10f42d9fd10e426c4dcd836596baf53f7c6898a711be85773a1a3bf",
+    "harness/rank_spread.py": "b5ea9d92c903673806c2d77c3b55018e46763a45b60231933038f139e750cb20",
+    "harness/score.py": "e58c730de5c656d894bba06df453c42b47318d9f136c5e832301c4fa9ac17da8",
+    "scenarios/pilot/email.json": "08ac606f94366ab2263b3ffc704349292487497271a4d234084c54c4e3e17464",
+    "scenarios/pilot/essay.json": "1e39f32e74c46a0c26fafd66c4a2603be3526452f2e0430a5f22bd9f2b34facf",
+    "scenarios/pilot/setups.json": "91cd0dd22def03b782a4810ca98c0297a2352af70546bb65f1af6226095c324e",
+    "scenarios/pilot/slack.json": "94572d41726426f57acdbad5d1a1fbfa0c0f45533e81690477c7589fce327f7d",
+    "scenarios/pilot/social.json": "7176c92871dbfd607a214654026e580de99e59f4f454c75d3d2dcb37c45d827b"
+  },
+  "reference_board_sha256": "ce970a965a0bc9a980472d3e21b0486986123e825d4013893a0e91cf1e392acd",
+  "scenario_count": 112,
+  "samples_per_scenario": 10,
+  "successful_outputs": 1120,
+  "http_requests": 1120,
+  "http_successes": 1120,
+  "http_failures": 0,
+  "parameters": {
+    "model": "super",
+    "rephrase": false,
+    "writingMode": "default",
+    "qualityMode": "quality",
+    "outputFormat": "text"
+  },
+  "endpoint": "https://www.stealthgpt.ai/api/stealthify",
+  "system_user_mapping": "system + '\\n\\n' + user_prompt",
+  "selection_protocol": "First successful response per scheduled scenario and sample. No response selection or reranking.",
+  "text_preservation": {
+    "projection_fields": [
+      "scenario_id",
+      "domain",
+      "category",
+      "model",
+      "sample",
+      "system",
+      "user_prompt",
+      "text",
+      "length_target"
+    ],
+    "canonical_order": [
+      "scenario_id",
+      "sample"
+    ],
+    "canonical_json": "UTF-8, ensure_ascii=false, sort_keys=true, separators=[comma,colon]",
+    "original_input_and_text_sha256": "f1b99a4b4b28dffb74c07937258b116d3291e5dbab11d54ec8987d70f9f03429",
+    "public_input_and_text_sha256": "f1b99a4b4b28dffb74c07937258b116d3291e5dbab11d54ec8987d70f9f03429",
+    "original_text_only_sha256": "2802e77777221e0956247f71eed275b196fd19d4e8e4744786d505a4f0722bdf",
+    "public_text_only_sha256": "2802e77777221e0956247f71eed275b196fd19d4e8e4744786d505a4f0722bdf",
+    "all_input_and_text_fields_equal": true,
+    "all_decoded_text_utf8_bytes_equal": true
+  },
+  "public_outputs_sha256": "b177f97f6b7cafddabbe505f85caf1cb7b1a485279129e02e668c03892ce6e63",
+  "public_usage_fields": [
+    "prompt_tokens",
+    "completion_tokens",
+    "reasoning_tokens",
+    "cost_usd",
+    "cost_estimated",
+    "model_id",
+    "latency_s",
+    "retried_8k"
+  ],
+  "redaction": "Removed per-account service metadata, raw request journals and operational metadata. Prompt and output text values are unchanged.",
+  "offline": {
+    "overall": 11.227626969586554,
+    "domains": {
+      "email": 13.02847569415412,
+      "social": 10.88727055430626,
+      "essay": 11.052477679268554,
+      "slack": 9.942283950617284
+    },
+    "axes": {
+      "conciseness": 3.1713507583491825,
+      "templating": 6.402116402116401,
+      "rhythm": 0.0,
+      "tells": 47.33354581233785
+    },
+    "weights": {
+      "conciseness": 0.35,
+      "templating": 0.3,
+      "rhythm": 0.2,
+      "tells": 0.15
+    },
+    "internal_rank_current": {
+      "low": 1,
+      "high": 1,
+      "total_including_super": 54
+    },
+    "internal_rank_all_versions": {
+      "low": 1,
+      "high": 1,
+      "total_including_super": 88
+    }
+  },
+  "website_mechanical_only": {
+    "subtotal_0_to_60": 13.581530335279528,
+    "normalization_endpoints_including_super": {
+      "conciseness": {
+        "min": 0.3,
+        "max": 62.0
+      },
+      "templating": {
+        "min": 6.4,
+        "max": 91.2
+      },
+      "rhythm": {
+        "min": 0.0,
+        "max": 20.1
+      },
+      "tells": {
+        "min": 18.8,
+        "max": 52.0
+      }
+    },
+    "axis_values_rounded_to_decimals": 1,
+    "internal_rank_current": {
+      "low": 2,
+      "high": 2,
+      "total_including_super": 54
+    },
+    "internal_rank_all_versions": {
+      "low": 2,
+      "high": 2,
+      "total_including_super": 88
+    }
+  },
+  "human_votes_collected": 0,
+  "diagnostics": {
+    "successful_texts": 1120,
+    "complete": true,
+    "domain_counts": {
+      "slack": 270,
+      "social": 280,
+      "email": 300,
+      "essay": 270
+    },
+    "below_target_band": 233,
+    "above_target_band": 175,
+    "identical_full_text_extra_copies": 3,
+    "empty_or_error_output_rows": 0,
+    "duplicate_scenario_sample_rows": 0
+  }
+}

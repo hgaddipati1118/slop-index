@@ -1,0 +1,18 @@
+==============================================================================
+THE SLOP INDEX  run=super-internal-20261211   0 = writes like a pre-AI human
+==============================================================================
+
+model                       email    essay    slack   social    OVERALL
+stealthgpt-super             13.0     11.1      9.9     10.9       11.2
+
+model                     conciseness   templating       rhythm        tells
+stealthgpt-super                  3.2          6.4          0.0         47.3
+
+sensitivity (500 random reweightings, each axis 0.10-0.45):
+  exact ranking preserved in 100% of trials
+  sloppiest  = stealthgpt-super         in 100% of trials
+  cleanest   = stealthgpt-super         in 100% of trials
+
+weights: {'conciseness': 0.35, 'templating': 0.3, 'rhythm': 0.2, 'tells': 0.15}   ceiling: 3.0x human rate = 100
+excluded axes and why: see the module docstring (MTLD is wrong-signed,
+em-dash-alone measures typography era, detectors pin at 100% for all).
