@@ -144,6 +144,8 @@ MODELS = {
     # other model. Writes take only a `prompt` (no system role), so the scaffold is prepended to the brief.
     # Key in INK_API_KEY (issued to Slashy by Egoist for this benchmark; words are not billed to us).
     "ink": "ink/writes",
+    # StealthGPT's word-billed Writer API. Uses the same scaffold + brief as Ink.
+    "stealthgpt-super": "stealthgpt/super",
 }
 
 # Per-alias extra kwargs for models on custom (non-standard) endpoints. The key
@@ -283,7 +285,7 @@ def _manual_cost(alias, prompt_tokens, completion_tokens):
 # Models that are wired up but not yet on the published board. generate.py leaves them
 # out of default runs, so a plain full run can't silently add one and shift everyone's
 # normalization. Remove an alias from here once it's published.
-OPT_IN = {"ink"}
+OPT_IN = {"ink", "stealthgpt-super"}
 
 INK_BASE = "https://ink.ego.ist"
 
@@ -331,6 +333,70 @@ def _ink_generate(system, user):
     return (job.get("output") or "").strip(), usage
 
 
+def _stealthgpt_generate(system, user):
+    """Super Writer at service defaults. Published pricing is per word, not token."""
+    import json
+    import urllib.error
+    import urllib.request
+
+    key = os.environ.get("STEALTHGPT_API_KEY", "").strip()
+    if not key:
+        raise RuntimeError("STEALTHGPT_API_KEY is not set")
+
+    class NoRedirects(urllib.request.HTTPRedirectHandler):
+        def redirect_request(self, req, fp, code, msg, headers, newurl):
+            return None  # Do not forward the credential to a redirected URL.
+
+    prompt = f"{system}\n\n{user}"
+    payload = {"prompt": prompt, "model": "super", "rephrase": False,
+               "writingMode": "default", "qualityMode": "quality", "outputFormat": "text"}
+    opener = urllib.request.build_opener(NoRedirects())
+    start = time.monotonic()
+    for attempt in range(3):
+        request = urllib.request.Request(
+            "https://www.stealthgpt.ai/api/stealthify",
+            data=json.dumps(payload).encode(), method="POST",
+            headers={"api-token": key, "Content-Type": "application/json"})
+        try:
+            with opener.open(request, timeout=TIMEOUT) as response:
+                body = json.loads(response.read())
+            break
+        except urllib.error.HTTPError as exc:
+            if (exc.code == 429 or 500 <= exc.code <= 599) and attempt < 2:
+                try:
+                    delay = float(exc.headers.get("Retry-After", ""))
+                except (TypeError, ValueError, AttributeError):
+                    delay = 2 ** attempt
+                exc.close()
+                time.sleep(max(0, delay))
+                continue
+            # Response bodies and request headers may contain credentials. Keep errors generic.
+            exc.close()
+            raise RuntimeError(f"stealthgpt-super HTTP {exc.code}") from None
+        except (TimeoutError, urllib.error.URLError):
+            raise RuntimeError("stealthgpt-super request timed out or could not connect") from None
+        except (ValueError, TypeError):
+            raise RuntimeError("stealthgpt-super returned invalid JSON") from None
+
+    text = body.get("result") if isinstance(body, dict) else None
+    if not isinstance(text, str) or not text.strip():
+        raise RuntimeError("stealthgpt-super returned no nonempty result text")
+    # $0.05 per 100 input + output words. This is a retail usage estimate even
+    # when the benchmark key is free. Do not fabricate per-token PRICES.
+    input_words, output_words = len(prompt.split()), len(text.split())
+    usage = {
+        "prompt_tokens": None, "completion_tokens": None, "reasoning_tokens": None,
+        "cost_usd": (input_words + output_words) * 0.0005,
+        "cost_estimated": True, "cost_basis": "Retail input + output word estimate",
+        "model_id": MODELS["stealthgpt-super"],
+        "latency_s": round(time.monotonic() - start, 3), "retried_8k": False,
+        "input_words": input_words, "output_words": output_words,
+        "billing_mode": body.get("billingMode"), "service_words_spent": body.get("wordsSpent"),
+        "metered_charged_credits": body.get("meteredChargedCredits"),
+    }
+    return text, usage
+
+
 def generate(alias, system, user, max_tokens=4000):
     """Call `alias` via LiteLLM. Returns (text, usage_dict) where usage_dict has:
     prompt_tokens, completion_tokens, reasoning_tokens (None if not reported),
@@ -340,6 +406,8 @@ def generate(alias, system, user, max_tokens=4000):
     """
     if alias == "ink":
         return _ink_generate(system, user)
+    if alias == "stealthgpt-super":
+        return _stealthgpt_generate(system, user)
     model_id = MODELS[alias]
     messages = [
         {"role": "system", "content": system},
@@ -403,3 +471,4 @@ def generate(alias, system, user, max_tokens=4000):
         "retried_8k": retried_8k,
     }
     return text.strip(), usage_dict
+
