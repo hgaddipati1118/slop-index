@@ -105,6 +105,7 @@ COST_PER_GEN = {
     "ling-3.2-flash": 0.0025,
     "echo": 0.0030,
     "ink": 0.0001,  # free benchmark key from Egoist
+    "writer-0.1": 0.0035,  # $0.50/$2 per 1M, plan tokens billed as output; unmeasured, padded
 }
 DEFAULT_COST_PER_GEN = 0.0100  # conservative for an unmeasured model
 

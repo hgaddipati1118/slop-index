@@ -124,6 +124,7 @@ META = {
     "ling-3.2-flash": ("Ling 3.2 Flash", "inclusionAI"),
     "echo": ("Prose", "Slashy (ours)"),   # renamed from Echo 2026-12-02; id stays "echo" so votes carry over
     "ink": ("Ink", "Egoist Machines"),
+    "writer-0.1": ("Writer-0.1", "Notra Labs"),
 }
 
 # Pangram scores were produced by hand in the pangram.com browser (v3.3.2), and
