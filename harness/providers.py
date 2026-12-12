@@ -144,6 +144,11 @@ MODELS = {
     # other model. Writes take only a `prompt` (no system role), so the scaffold is prepended to the brief.
     # Key in INK_API_KEY (issued to Slashy by Egoist for this benchmark; words are not billed to us).
     "ink": "ink/writes",
+    # Notra Labs' Writer-0.1 (notra-labs.com/models/writer-0.1), released 2026-12-07, closed alpha.
+    # OpenAI-compatible Chat Completions at platform.usenotra.com/v1; invite-only key (nl_live_...)
+    # in NOTRA_LABS_API_KEY. Sampling is fixed server-side and the model always plans before writing;
+    # the plan comes back in reasoning_content (not scored) and counts toward max_tokens.
+    "writer-0.1": "openai/writer-0.1",
 }
 
 # Per-alias extra kwargs for models on custom (non-standard) endpoints. The key
@@ -153,6 +158,10 @@ EXTRA = {
     "echo": lambda: {
         "api_base": "https://api.slashy.com/v1",
         "api_key": os.environ["SLASHY_API_KEY"],
+    },
+    "writer-0.1": lambda: {
+        "api_base": "https://platform.usenotra.com/v1",
+        "api_key": os.environ["NOTRA_LABS_API_KEY"],
     },
     "muse-spark-1.1": lambda: {
         "api_base": "https://api.meta.ai/v1",
@@ -267,6 +276,7 @@ PRICES = {
     "nemotron-3.5-super": (0.15, 0.45),
     "ling-3.2-flash": (0.3, 0.9),
     "echo": (1.00, 2.50),  # labs.slashy.com list price
+    "writer-0.1": (0.50, 2.00),  # notra-labs.com/models/writer-0.1 list price
 }
 
 

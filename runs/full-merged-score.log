@@ -21,6 +21,7 @@ grok-4.5                     27.3     20.4     19.0     29.6       24.1
 deepseek-v4-pro              20.3     20.9     13.5     40.4       23.8
 minimax-m3                   30.7     20.2     15.4     26.0       23.1
 muse-spark-1.1               35.7     15.2     18.4     23.0       23.1
+writer-0.1                   26.3     15.4     12.9     32.1       21.7
 kimi-k2p6                    26.9     16.7     16.1     24.6       21.1
 
 model                     conciseness   templating       rhythm        tells
@@ -41,12 +42,13 @@ grok-4.5                          3.2         44.8          9.7         40.4
 deepseek-v4-pro                  19.2         24.8          1.2         43.0
 minimax-m3                       15.7         28.1          6.5         41.5
 muse-spark-1.1                    9.4         39.9         18.0         27.5
+writer-0.1                       16.1         36.0         11.0         11.7
 kimi-k2p6                         8.0         32.2         12.6         35.5
 
 sensitivity (500 random reweightings, each axis 0.10-0.45):
   exact ranking preserved in 0% of trials
   sloppiest  = mistral-large            in 97% of trials
-  cleanest   = kimi-k2p6                in 58% of trials
+  cleanest   = writer-0.1               in 87% of trials
   ! ranking is weight-sensitive. Report the axes separately, not one index.
 
 weights: {'conciseness': 0.35, 'templating': 0.3, 'rhythm': 0.2, 'tells': 0.15}   ceiling: 3.0x human rate = 100
@@ -55,31 +57,32 @@ em-dash-alone measures typography era, detectors pin at 100% for all).
 
 ########## RANK SPREAD ##########
 ======================================================================
-SLOP INDEX — RANK SPREAD   run=full-merged   500 bootstraps
-higher Slop Index = sloppier. rank 1 = sloppiest.
+SLOP INDEX, RANK SPREAD   run=full-merged   500 bootstraps
+higher Slop Index = sloppier. rank 1 = cleanest.
 ======================================================================
       rank  model                      slop   spread
-         1  mistral-large              40.6   ranks 1
-         2  claude-fable-5             35.6   ranks 2–3
-         3  gpt-5.6-terra              32.8   ranks 3–6
-         4  claude-opus-4-8            31.8   ranks 3–8
-         5  gpt-5.6-sol                31.7   ranks 3–8
-         6  gpt-5.6-luna               31.7   ranks 3–8
-         7  glm-5.2                    31.2   ranks 4–9
-         8  claude-sonnet-5            30.5   ranks 4–9
-         9  qwen3.7-max                28.7   ranks 8–11
-        10  gemini-3.5-flash           27.8   ranks 9–12
-        11  gpt-5.4-mini               26.8   ranks 9–12
-        12  claude-haiku-4-5           24.9   ranks 12–16
-        13  gemini-3.1-pro-preview     24.3   ranks 12–17
-        14  grok-4.5                   24.1   ranks 13–17
-        15  deepseek-v4-pro            23.8   ranks 8–18
-        16  minimax-m3                 23.1   ranks 13–18
-        17  muse-spark-1.1             23.1   ranks 12–18
-        18  kimi-k2p6                  21.1   ranks 16–18
+        19  mistral-large              40.6   ranks 19
+        18  claude-fable-5             35.6   ranks 16–18
+        17  gpt-5.6-terra              32.8   ranks 14–18
+        16  claude-opus-4-8            31.8   ranks 12–17
+        15  gpt-5.6-sol                31.7   ranks 12–17
+        14  gpt-5.6-luna               31.7   ranks 12–18
+        13  glm-5.2                    31.2   ranks 11–16
+        12  claude-sonnet-5            30.5   ranks 11–16
+        11  qwen3.7-max                28.7   ranks 9–12
+        10  gemini-3.5-flash           27.8   ranks 8–11
+         9  gpt-5.4-mini               26.8   ranks 8–11
+         8  claude-haiku-4-5           24.9   ranks 4–9
+         7  gemini-3.1-pro-preview     24.3   ranks 3–8
+         6  grok-4.5                   24.1   ranks 3–8
+         5  deepseek-v4-pro            23.8   ranks 1–11
+         4  minimax-m3                 23.1   ranks 1–7
+         3  muse-spark-1.1             23.1   ranks 1–8
+         2  writer-0.1                 21.7   ranks 1–7
+         1  kimi-k2p6                  21.1   ranks 1–4
 
 TIE GROUPS (overlapping rank spreads = statistically indistinguishable):
   group 1: mistral-large
-  group 2: claude-fable-5, gpt-5.6-terra, claude-opus-4-8, gpt-5.6-sol, gpt-5.6-luna
-  group 3: glm-5.2, claude-sonnet-5, qwen3.7-max, gemini-3.5-flash, gpt-5.4-mini, deepseek-v4-pro
-  group 4: claude-haiku-4-5, gemini-3.1-pro-preview, grok-4.5, minimax-m3, muse-spark-1.1, kimi-k2p6
+  group 2: claude-fable-5, gpt-5.6-terra, claude-opus-4-8, gpt-5.6-sol, gpt-5.6-luna, glm-5.2, claude-sonnet-5
+  group 3: qwen3.7-max, gemini-3.5-flash, gpt-5.4-mini, claude-haiku-4-5, deepseek-v4-pro
+  group 4: gemini-3.1-pro-preview, grok-4.5, minimax-m3, muse-spark-1.1, writer-0.1, kimi-k2p6
