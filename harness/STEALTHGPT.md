@@ -1,13 +1,29 @@
 # StealthGPT Super
 
-Super is available through StealthGPT's Writer API and is opt-in until the
-benchmark operator independently runs and publishes it. Adding this provider
-does not modify the published board, arena pairs or existing votes.
+Super is available through StealthGPT's Writer API and remains opt-in while
+the benchmark operator evaluates inclusion. Adding this provider does not
+modify the published board, arena pairs or existing votes.
 
 Set `STEALTHGPT_API_KEY` in the environment with a dedicated benchmark key.
 The committed `.run-keys.env.example` has an empty placeholder. Never place a
 credential in source code, an issue, a pull request, a result file or a log.
 StealthGPT can provide the operator with a separate revocable key privately.
+No key has been sent to a maintainer. Internal reference samples remain
+private. This submission includes code and aggregate results.
+
+## Limited written benchmark permission
+
+StealthGPT grants Slashy a limited written exception to Section 9 of the
+[StealthGPT Terms of Service](https://www.stealthgpt.ai/tos) solely to run and
+audit The Slop Index and publish aggregate benchmark results. All other
+restrictions remain in effect.
+
+The outputs may not be used directly or indirectly to train, fine-tune,
+distill, extract or imitate any model, or supplied to third parties for those
+purposes. Redistributing raw outputs requires separate written permission.
+Please confirm acceptance before a dedicated API key is provided privately.
+This permission governs API access and outputs separately from the
+repository's MIT-licensed code.
 
 ## Run
 
