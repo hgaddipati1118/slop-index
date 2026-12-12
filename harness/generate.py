@@ -105,6 +105,7 @@ COST_PER_GEN = {
     "ling-3.2-flash": 0.0025,
     "echo": 0.0030,
     "ink": 0.0001,  # free benchmark key from Egoist
+    "stealthgpt-super": 0.1200,  # retail word-price estimate, measured mean $0.114
 }
 DEFAULT_COST_PER_GEN = 0.0100  # conservative for an unmeasured model
 
@@ -351,3 +352,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+
